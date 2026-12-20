@@ -22,6 +22,20 @@ GPLv3 §§5, 7, 10 and 12 explain whole-work distribution, additional terms, dow
 - **Apache-2.0.** Preserve the upstream license, applicable notices and `NOTICE`, and mark modified files as required. Check §4 when licensing your modifications or a resulting work. Carry the patent grant and its termination terms for the Apache-covered material independently of NCAP. [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - **MPL-2.0.** A larger work can contain independent files under other terms. MPL-covered files continue to carry MPL terms and source obligations when distributed. Avoid adding NCAP exclusions to the upstream grant. [MPL 2.0 §§3.1–3.3](https://www.mozilla.org/en-US/MPL/2.0/)
 
+## Combining NCAP tiers and editions
+
+Section 2.5 of v0.4 permits a combined Integrated Program to carry a more reciprocal standard tier from the same edition when the components have identical attached Schedule A texts and the distributor holds the necessary rights for all parts. The grant for an independently available upstream part remains exercisable under its original terms. Ship each upstream license and its schedule with the combination, preserve attribution, and label both the whole and its parts. The table assumes that copyright permits the integration in the first place and that no third-party grant conflicts with the selected terms.
+
+| Combination | Treatment |
+| --- | --- |
+| Permissive + Network, same edition and schedule | An Integrated Program may be licensed as a whole under Network. The original Permissive grant remains available for the upstream part. |
+| File + Program, same edition and schedule | The whole may be licensed under Program. Preserve the File notices and license for upstream files and meet the file-level obligations. The Program grant governs distribution of the integrated whole. |
+| Program + Network, same edition and schedule | The combination may carry Network, including the source offer for eligible users of a modified network version. A recipient exercising Program rights independently in the upstream part retains the original Program grant. |
+| Network v0.2 + Network v0.3 | The v0.4 permission does not relicense either older part. Keep separable parts under their own versions. For an integrated whole, confirm that all applicable grants and obligations can coexist, or obtain compatible grants from the relevant rights holders. |
+| Same tier and edition, different Schedule A | Apply the attached schedule to each covered part. A joint distribution is available only where the distributor and each intended recipient can comply with all applicable terms. For an Integrated Program requiring a single grant, obtain authority covering the intended common schedule or keep the parts independent. A recipient can be ineligible for a required part, making the whole unavailable to them, while retaining rights in other parts under their individual grants. |
+
+Do not add operators to an upstream exclusion list by taking the union of lists and describing it as the upstream license. Do not replace two schedules with their intersection either. A combined artifact may be subject to all applicable component terms in parallel. That fact does not amend any grant. A common schedule or newer edition for existing contributions requires authority from their rights holders. [Contributor and relicensing guidance](CONTRIBUTING.md)
+
 ## Applying the integrated-program test
 
 The NCAP-Program and NCAP-Network tests first ask whether the combination is based on Licensed Material under the applicable copyright law and delivered or operated as a functional whole. Look at protected code reuse, dependence on private implementation details, and practical substitutability together.
@@ -32,5 +46,11 @@ The NCAP-Program and NCAP-Network tests first ask whether the combination is bas
 | A desktop app can call any tool implementing a documented file format and CLI contract, and one optional tool uses NCAP | Independent tools and a replaceable public interface favor independent treatment, assuming the app neither incorporates nor adapts protected NCAP code. |
 | A plug-in is built separately but reaches a host's private state and must track its internal build | This weighs towards integration. Inspect whether the plug-in incorporates or adapts the host's protected software and how the combination is actually delivered. A separate package is insufficient to decide. |
 | A gateway forwards requests to a modified NCAP-Network backend | Users interacting with the modified backend through the gateway are covered by its network-source offer. Apply the integration test separately to decide if the gateway's own source is part of that offer. |
+
+If a known Excluded Party uses the ordinary features of an independently operated service, Section 4 does not entitle that party to targeted source delivery. An operator may post a single public source download for eligible users. Public availability alone is not a grant to an Excluded Party. [Network v0.4 terms](LICENSE-NCAP-Network.md)
+
+### Changes in corporate control
+
+Suppose a company obtains a valid grant in 2027, becomes controlled by a listed operator in 2028, and becomes independent again in 2029. Under Section 2.4, the company can rely on its prior grant for the lawful acts completed in 2027. It must stop new or continuing acts carried out in reliance on that grant while excluded, including operation and distribution. The same company can resume otherwise valid rights for future acts in 2029 if it is eligible again. Acquiring the company does not grant its parent a license. If a grant expired or was terminated for a separate violation, renewed eligibility does not restore it.
 
 Record dependency versions, license notices, code copied into your project, how modules link or communicate, and what artifacts you distribute or operate. Where a necessary component cannot be provided under the required terms, keep the software genuinely independent, obtain additional authorization, or choose a compatible alternative before distributing the combination.

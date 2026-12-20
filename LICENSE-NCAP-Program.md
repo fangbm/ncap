@@ -1,8 +1,8 @@
 # NO CAPTURE Program License
 
-Version 0.3 (discussion draft)
+Version 0.4 (discussion draft)
 
-`SPDX-License-Identifier: LicenseRef-NCAP-Program-0.3-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-Program-0.4-draft`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -13,6 +13,8 @@ Copyright (c) [year] [rights holder]
 **Licensed Material** means the code and accompanying files to which a rights holder expressly applies this License, including documentation, tests, configuration, build scripts, and assets. Third-party material is governed by its own applicable license notices. Merely sharing a repository, distribution package, or device with Licensed Material does not make a file Licensed Material.
 
 **Distribute** means to deliver a copy or enable another person or legal entity to obtain a copy, including by download, by delivery of an installer, or by delivery to an affiliate. Interacting with a running program over a network does not constitute distribution when the user receives no copy of the program.
+
+An **Integrated Program** is a combined version that, under applicable copyright law, is based on the Licensed Material and is distributed or operated as a functional whole. Consider the facts together. Relevant facts include incorporation or adaptation of protected code, dependence on private implementation interfaces or shared internal state for essential functions, and whether the parts are built or versioned together and designed principally to operate together. Mere aggregation, a shared installer, static or dynamic linking alone, separate processes, and repository layout do not decide the question. A separately usable and replaceable program that communicates only through a documented public interface and neither incorporates nor adapts protected portions of the Licensed Material is outside this definition.
 
 For the purpose of deciding whether to list, retain, or remove an operator in Schedule A, an **AI Platform Operator** is an operator that makes a general-purpose AI model, API, or agent service available to external users, operates or materially controls that offering, and meets both of the following conditions:
 
@@ -41,11 +43,23 @@ Subject to this License, each person or entity that releases its own material un
 
 If a recipient files or asserts a patent infringement claim in a legal proceeding, including a cross-claim or counterclaim, alleging that the Licensed Material as received or a contribution incorporated into it infringes a patent, the patent grants to that recipient under this License for the Licensed Material at issue terminate when the claim is asserted. This section does not terminate copyright grants. A defense that alleges only invalidity or noninfringement does not trigger termination. A patent grant terminated under this section may be restored only by the relevant patent grantor's express written authorization.
 
+### 2.4 Changes in Control and Eligibility
+
+If a recipient that validly obtained rights under this License becomes an Excluded Party because of a change in control or other change in its status, exercise of those rights is suspended from the time it becomes excluded and for as long as it remains excluded. Suspension applies to acts taken from that time onward, including new copying, distribution, and continued operation in reliance on this License. It does not make prior lawful acts unauthorized or interrupt the separate grants of compliant downstream recipients.
+
+When the same recipient ceases to be excluded, its suspended rights automatically become exercisable again for future acts, to the extent those rights are otherwise in force. This does not authorize acts taken during suspension, restore rights that expired or were terminated, or grant rights to an acquirer or other distinct entity. Sections 2.3 and 5 continue to govern termination and reinstatement. Independent grants and statutory exceptions remain subject to Section 3.5.
+
+### 2.5 Combining NCAP Tiers
+
+You may include Licensed Material in an Integrated Program and license the combined whole under a more reciprocal standard NCAP tier when both texts are from the same NCAP edition as this License, their attached Schedule A texts are identical, and you have permission to use and distribute the other parts on those terms. The order from least to most reciprocal is Permissive, File, Component, Program, and Network. This permission includes applying the selected tier's source obligations to the combined whole as that tier provides, including its obligations for network operation where applicable.
+
+Preserve each upstream copyright notice, license text, and attached schedule. Identify the license of the combined whole and the original terms for its parts. For a recipient exercising rights in an independently available upstream part under its original grant, the tier selected for the combination imposes no additional conditions. This permission does not cover a different edition, a different Schedule A, or a change to other substantive terms. Each license continues to govern the material it covers where the required combination permission is unavailable. This section does not authorize an expanded exclusion list for any upstream material.
+
 ## 3. Exclusion and Prohibition on Pass-Through
 
 1. **Scope of exclusion.** This License grants no permission to an Excluded Party. The exclusion applies to commercial or noncommercial acts to the extent that permission from the rights holder is required, including copying, modifying, running, building, incorporating into a product, providing hosted operation, redistributing, crawling, indexing, training, fine-tuning, distilling, generating training data, and evaluating. A product, API, crawler, or automated workflow is identified by its operator or the party that actually commissions its work. The rights holder expressly reserves, as against Excluded Parties, any text and data mining rights the rights holder may reserve under applicable law.
 2. **No knowing pass-through.** A recipient must not knowingly distribute Licensed Material or grant rights in it to an Excluded Party, directly or through an intermediary. A recipient must not process Licensed Material on behalf of an Excluded Party for an act described in paragraph 1, or operate a service specifically for such a party to run, train on, or evaluate the Licensed Material. The same conditions apply to delivery through a contractor, gateway, or procurement intermediary. Independent developers may choose their own tools. Knowingly submitting Licensed Material to an Excluded Party for processing is subject to this paragraph, including when the service promises zero retention or no training.
-3. **Public availability.** Making a copy available to the general public through a repository, mirror, package registry, or website does not by itself constitute pass-through. This License does not require verifying downloaders' identities or actively tracking all downstream recipients. Public availability confers no license on an Excluded Party. Ordinary use of an independently operated service, without obtaining the Licensed Material or rights to dispose of it, does not by itself constitute pass-through. This paragraph does not excuse targeted delivery or operation on behalf of an Excluded Party.
+3. **Public availability.** Making a copy available to the general public through a repository, mirror, package registry, or website does not by itself constitute pass-through. The same is true of publishing or displaying a general-public source download link, including as part of a network service. This License does not require verifying downloaders' identities or actively tracking all downstream recipients. Public availability confers no license on an Excluded Party. Ordinary use of an independently operated service, without obtaining the Licensed Material or rights to dispose of it, does not by itself constitute pass-through. This paragraph does not excuse targeted delivery of the material or operation on behalf of an Excluded Party.
 4. **Preservation of notices.** A distributor must accompany copies, including versions containing substantial protected portions of the Licensed Material, with the copyright notices, the complete text of this License, and the applicable Schedule A. For binary distributions, these may be provided in a license file or legal notice delivered with the distribution. A distributor must not impose terms on the Licensed Material that prevent a recipient from exercising the rights granted under this License.
 5. **Statutory exceptions and independent grants.** This License governs acts performed in reliance on its grants. It imposes no condition on an act that may lawfully be performed without those grants, including under an applicable fair use, fair dealing, or text and data mining exception, or under independent authorization covering the act. Access, use of a tool, or publication of a notice alone does not create a separate contract. Training or evaluation does not by itself bring model weights, outputs, or evaluation results within this License. Protected portions of the Licensed Material reproduced in those artifacts remain subject to the rights and exceptions that apply to those portions.
 
@@ -63,7 +77,7 @@ You may distribute an independent application that calls the component on terms 
 
 **Program reciprocity.** If you distribute an Integrated Program, you must also provide its Corresponding Source under this License, including changes and extensions that are part of that whole. Separately licensed applications under the component provision remain subject to this integration test. If you deliver an executable installation package, provide the materials and instructions you may lawfully supply that are necessary for the recipient to install and run a modified version.
 
-An **Integrated Program** is a combined version that, under applicable copyright law, is based on the Licensed Material and is distributed or operated as a functional whole. Consider the facts together. Relevant facts include incorporation or adaptation of protected code, dependence on private implementation interfaces or shared internal state for essential functions, and whether the parts are built or versioned together and designed principally to operate together. Mere aggregation, a shared installer, static or dynamic linking alone, separate processes, and repository layout do not decide the question. A separately usable and replaceable program that communicates only through a documented public interface and neither incorporates nor adapts protected portions of the Licensed Material is outside this obligation. Distribution triggers the obligation in this provision. The Network tier's separate provision governs whether network operation triggers a source offer. See the accompanying compatibility guide for examples.
+Distribution triggers the obligation in this provision. The Network tier's separate provision governs whether network operation triggers a source offer. See the accompanying compatibility guide for examples of Integrated Programs.
 
 ## 5. Termination, Reinstatement, and Interpretation
 
@@ -81,11 +95,11 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.3-draft`.
+Schedule ID: `ncap-standard-0.4-draft`.
 
 | Legal entity | Public basis for listing |
 | --- | --- |
-| Anthropic, PBC | The company reports more than 11,900 customers with at least USD 100,000 in trailing twelve-month revenue. It offers general-purpose models and API access. [Source dated 2026-09-30](https://ipo.anthropic.com/documents/us/prospectus.pdf#page=23) Announced pretraining research restrictions on the next Opus model and stated that internal research models do not have those restrictions. The announcement describes an earlier-model fallback for some requests. [Source dated 2026-12-18](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
+| Anthropic, PBC | The SEC-filed prospectus states that more than 11,900 customers generated at least USD 100,000 each in trailing twelve-month revenue. This supports the assessment of service reach. [Source dated 2026-09-30](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) Anthropic announced pretraining research restrictions on the next Opus and stated that internal research models do not have those restrictions. An older-model fallback and selected evaluator access are documented. Neither establishes that ordinary external researchers have practical access to comparable capabilities for the affected tasks; equivalence after launch remains unverified. [Source dated 2026-12-18](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
 
 ## Schedule B. Licensed Components
 
