@@ -1,6 +1,6 @@
 # NO CAPTURE Software Licenses
 
-Version 0.6 is a discussion draft for general-purpose code repositories. Choose one of five source-sharing tiers and one of two exclusion modes. **Entity-only** applies Schedule A and the prohibition on knowing pass-through. **Entity + System** also applies Schedule C to knowing processing with specifically identified AI systems. Each combination has its own `LicenseRef-` identifier.
+Version 0.7 is a discussion draft for general-purpose code repositories. Choose one of five source-sharing tiers and one of two exclusion modes. **Entity-only** applies Schedule A and the prohibition on knowing pass-through. **Entity + System** also applies Schedule C to knowing processing with specifically identified AI systems. Each combination has its own `LicenseRef-` identifier.
 
 | Tier | Entity-only | Entity + System | Source obligation | Structural reference |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Version 0.6 is a discussion draft for general-purpose code repositories. Choose 
 
 Schedule A lists the legal entities excluded for that release. The rule also covers controlled affiliates and people acting on their behalf in connection with the relevant conduct. The standard schedule lists Anthropic, PBC based on its published scale and announced research policy. Revisions apply only to releases that adopt them. Merely meeting the stated criteria does not automatically amend an existing schedule. See the [structured schedule](Schedule-A.json) and [listing and appeals process](GOVERNANCE.md).
 
-[Schedule C](Schedule-C.json) applies only in the Entity + System mode. The draft lists Anthropic's entire officially released Claude model family through December 20, 2026, plus separate entries for Claude Code, Claude Agent SDK and the first-party Messages API. A listed system remains covered when it participates via a different provider, model, harness, or local deployment. Unlisted derivatives and independent protocol implementations are outside that listing. Installation without processing, routing without knowledge, lawful statutory exceptions and separately authorized acts are addressed in Sections 3.5 and 3.6.
+[Schedule C](Schedule-C.json) applies only in the Entity + System mode. The draft lists Anthropic's entire officially released Claude model family, Claude Code, Claude Agent SDK, and the first-party Messages API, each limited to official releases through December 20, 2026. A provider alias is evaluated against the actual version it resolves to at the time of the act. The declared publication date caps every cutoff. Exact versions and expressly selected all-versions listings are also supported. Unlisted derivatives and independent protocol implementations are outside the standard listing. Sections 3.5 and 3.6 address knowledge, participation and other lawful grants.
 
 A maintainer can publish a repository or package without screening every downloader. The public listing gives an excluded operator no rights under NCAP. A maintainer or other recipient must not knowingly send licensed code to an excluded operator for processing.
 
@@ -30,4 +30,4 @@ The [license texts themselves are available under CC0](TEMPLATE-LICENSE.md).
 
 The ten texts are generated from the [shared template](templates/LICENSE.md), [tier clauses](templates/reciprocity/), and schema-validated schedules. The [contribution guide](CONTRIBUTING.md) describes generation and release checks. The [review scenarios](tests/license-scenarios/) record intended outcomes for specific assumptions.
 
-The planned v0.7 work is to expand the review cases, revisit compatibility and align terminology. A release candidate would freeze the core terms for public comment. A formal v1.0 release would follow professional legal review.
+The next release-candidate phase would freeze the core terms for public comment. A formal v1.0 release would follow professional legal review.

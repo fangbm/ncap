@@ -95,3 +95,34 @@ class ScheduleValidationTest(unittest.TestCase):
         data['restricted_systems'][0]['released_through'] = '2026-02-30'
         with self.assertRaisesRegex(ValueError, 'released_through'):
             self.read('C', data)
+
+    def test_future_cutoff_is_rejected_against_the_declared_publication(self):
+        for index in range(len(self.schedule('C')['restricted_systems'])):
+            with self.subTest(index=index):
+                data = self.schedule('C')
+                data['published_on'] = '2026-12-20'
+                data['restricted_systems'][index]['released_through'] = '2099-12-31'
+                with self.assertRaisesRegex(ValueError, 'released_through must be on or before published_on'):
+                    self.read('C', data)
+                data['restricted_systems'][index]['released_through'] = '2026-12-20'
+                self.read('C', data)
+
+    def test_system_versions_require_one_explicit_policy(self):
+        data = self.schedule('C')
+        system = data['restricted_systems'][1]
+        del system['version_policy']
+        with self.assertRaisesRegex(ValueError, 'version_policy'):
+            self.read('C', data)
+        system['version_policy'] = 'all-versions'
+        with self.assertRaisesRegex(ValueError, 'released_through'):
+            self.read('C', data)
+        del system['released_through']
+        self.read('C', data)
+        system['version_policy'] = 'exact'
+        with self.assertRaisesRegex(ValueError, 'exact_versions'):
+            self.read('C', data)
+        system['exact_versions'] = ['1.2.3']
+        self.read('C', data)
+        system['exact_versions'] = ['1.*']
+        with self.assertRaisesRegex(ValueError, 'exact_versions'):
+            self.read('C', data)

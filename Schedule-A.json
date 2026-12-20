@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
-  "schedule_id": "ncap-standard-0.6-draft",
-  "release_tag": "v0.6-draft",
+  "schedule_id": "ncap-standard-0.7-draft",
+  "release_tag": "v0.7-draft",
   "status": "discussion-draft",
   "license_files": {
-    "LicenseRef-NCAP-Permissive-0.6-draft": "LICENSE-NCAP-Permissive.md",
-    "LicenseRef-NCAP-Permissive-System-0.6-draft": "LICENSE-NCAP-Permissive-System.md",
-    "LicenseRef-NCAP-File-0.6-draft": "LICENSE-NCAP-File.md",
-    "LicenseRef-NCAP-File-System-0.6-draft": "LICENSE-NCAP-File-System.md",
-    "LicenseRef-NCAP-Component-0.6-draft": "LICENSE-NCAP-Component.md",
-    "LicenseRef-NCAP-Component-System-0.6-draft": "LICENSE-NCAP-Component-System.md",
-    "LicenseRef-NCAP-Program-0.6-draft": "LICENSE-NCAP-Program.md",
-    "LicenseRef-NCAP-Program-System-0.6-draft": "LICENSE-NCAP-Program-System.md",
-    "LicenseRef-NCAP-Network-0.6-draft": "LICENSE-NCAP-Network.md",
-    "LicenseRef-NCAP-Network-System-0.6-draft": "LICENSE-NCAP-Network-System.md"
+    "LicenseRef-NCAP-Permissive-0.7-draft": "LICENSE-NCAP-Permissive.md",
+    "LicenseRef-NCAP-Permissive-System-0.7-draft": "LICENSE-NCAP-Permissive-System.md",
+    "LicenseRef-NCAP-File-0.7-draft": "LICENSE-NCAP-File.md",
+    "LicenseRef-NCAP-File-System-0.7-draft": "LICENSE-NCAP-File-System.md",
+    "LicenseRef-NCAP-Component-0.7-draft": "LICENSE-NCAP-Component.md",
+    "LicenseRef-NCAP-Component-System-0.7-draft": "LICENSE-NCAP-Component-System.md",
+    "LicenseRef-NCAP-Program-0.7-draft": "LICENSE-NCAP-Program.md",
+    "LicenseRef-NCAP-Program-System-0.7-draft": "LICENSE-NCAP-Program-System.md",
+    "LicenseRef-NCAP-Network-0.7-draft": "LICENSE-NCAP-Network.md",
+    "LicenseRef-NCAP-Network-System-0.7-draft": "LICENSE-NCAP-Network-System.md"
   },
   "listed_operators": [
     {

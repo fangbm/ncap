@@ -11,7 +11,7 @@ from tools.release_versions import release_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = {
-    'v0.6-draft': ('discussion-draft', 'Version 0.6 (discussion draft)'),
+    'v0.7-draft': ('discussion-draft', 'Version 0.7 (discussion draft)'),
     'v1.0-rc.1': ('release-candidate', 'Version 1.0 (release candidate 1)'),
     'v1.0': ('release', 'Version 1.0'),
     'v1.0.1': ('release', 'Version 1.0.1'),
@@ -95,7 +95,7 @@ class ReleaseVersionsTest(unittest.TestCase):
                 release_metadata(tag)
 
     def test_invalid_schedule_c_stops_all_output(self):
-        self.set_edition('v0.6-draft', 'discussion-draft')
+        self.set_edition('v0.7-draft', 'discussion-draft')
         path = self.repo / 'Schedule-C.json'
         schedule = json.loads(path.read_text(encoding='utf-8'))
         del schedule['restricted_systems'][0]['scope_limits']
@@ -104,6 +104,36 @@ class ReleaseVersionsTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('scope_limits', result.stderr)
         self.assertEqual(list(self.repo.glob('LICENSE-NCAP-*.md')), [])
+
+    def test_planned_release_never_excuses_a_missing_historical_tag(self):
+        self.git('init', '--quiet')
+        git_commit = ('-c', 'user.name=NCAP Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', 'commit', '-qm')
+        self.set_edition('v0.6-draft', 'discussion-draft')
+        self.git('add', 'Schedule-A.json')
+        self.git(*git_commit, 'Previous version')
+        previous = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/tags/v0.6-draft', previous)
+        lock = self.repo / 'release-tags.json'
+        lock.write_text(json.dumps({'v0.6-draft': previous}), encoding='utf-8')
+        self.git('add', 'release-tags.json')
+        self.git(*git_commit, 'Previous lock')
+        baseline = self.git('rev-parse', 'HEAD')
+
+        self.set_edition('v0.7-draft', 'discussion-draft')
+        self.git('add', 'Schedule-A.json')
+        self.git(*git_commit, 'Candidate version')
+        candidate = self.git('rev-parse', 'HEAD')
+        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.7-draft': candidate}), encoding='utf-8')
+        strict = self.tool('check_release_tags.py', '--local', '--baseline', baseline)
+        self.assertIn('v0.7-draft is missing', strict.stderr)
+        pending = self.tool('check_release_tags.py', '--local', '--baseline', baseline, '--allow-pending-release')
+        self.assertEqual(pending.returncode, 0, pending.stderr)
+        before = self.git('rev-parse', 'HEAD')
+        self.assertEqual(before, candidate)
+        self.git('tag', '-d', 'v0.6-draft')
+        missing = self.tool('check_release_tags.py', '--local', '--baseline', baseline, '--allow-pending-release')
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn('v0.6-draft is missing', missing.stderr)
 
 
 if __name__ == '__main__':

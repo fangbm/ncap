@@ -1,5 +1,6 @@
 import json
 import unicodedata
+from datetime import date
 
 from jsonschema import Draft202012Validator
 
@@ -47,6 +48,9 @@ def read_schedule(root, letter):
                                   or any(unicodedata.category(ch) in {'Cc', 'Cf'} for ch in scope)):
             raise ValueError(f'{filename}: use explicit null or a plain-text, substantive scope limit for {name}')
         if letter == 'C':
+            if (entry['version_policy'] == 'released-through'
+                    and date.fromisoformat(entry['released_through']) > date.fromisoformat(data['published_on'])):
+                raise ValueError(f"{filename}: {name} released_through must be on or before published_on")
             for identifier in entry['identifiers']:
                 qualified = (entry['developer'].casefold().strip(), identifier)
                 if qualified in identifiers:

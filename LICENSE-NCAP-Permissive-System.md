@@ -1,10 +1,10 @@
 # NO CAPTURE Permissive License
 
-Version 0.6 (discussion draft)
+Version 0.7 (discussion draft)
 
 Exclusion mode: Entity + System.
 
-`SPDX-License-Identifier: LicenseRef-NCAP-Permissive-System-0.6-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-Permissive-System-0.7-draft`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -27,7 +27,11 @@ For the purpose of deciding whether to list, retain, or remove an operator in Sc
 
 The AI Platform Operator criteria govern listing decisions only. A legal entity listed in the attached Schedule A remains excluded within that listing's scope for that release even if it later ceases to meet the criteria. Meeting the criteria does not by itself exclude an unlisted operator. Additions and removals apply only to releases that adopt the revised schedule under a valid grant from the relevant rights holders. The schedule identifies listed entities by legal name. Product names, URLs, and crawler names may assist identification. In case of a discrepancy between an attached schedule and its machine-readable copy, the attached schedule controls.
 
-**Restricted AI System** means a model, named model family, expressly named derivative, agent, harness, AI execution framework, hosted service or deployment identified in the applicable Schedule C by its developer or publisher and specific product identifiers, subject to any express scope limits in that entry. A family entry covers every version officially released or offered to customers by the specified developer under that family on or before the entry's release cutoff, including retired versions. A verified provider alias of the same covered version does not change its identity. A family entry does not extend to later releases, internal prototypes not released or offered to customers, or builds independently derived from the family unless separately identified. The Entity-only mode has no applicable Schedule C. **Process** means to read, copy, ingest, index, transform, train on, evaluate, or otherwise operate on Licensed Material as input, context, or data in an AI workflow. Ordinary carriage of traffic, without taking part in the AI workflow's processing of that material, is outside this definition.
+**Restricted AI System** means a model, named model family, expressly named derivative, agent, harness, AI execution framework, hosted service or deployment identified in the applicable Schedule C by its developer or publisher and specific product identifiers, subject to the entry's version policy and any express scope limits. An **exact** entry covers only the specific verifiable versions identified in that entry. A **released-through** entry covers versions of the identified product or family officially released or offered to customers by its developer or publisher on or before the specified cutoff, including retired versions. The cutoff cannot be later than the publication date declared for that Schedule C. An **all-versions** entry expressly covers all officially released versions of the identified product or family, including those released after the schedule's publication date. No policy extends to a different product, a privately held prototype, or an independently derived build unless expressly identified in a separate entry.
+
+A provider alias is assessed according to the underlying version it resolves to at the time of the relevant act. An alias alone does not extend a listing to a subsequently released version outside its specified scope. The same applies to a stable product name, package name, service endpoint, or deployment identifier whose underlying implementation changes. The Entity-only mode has no applicable Schedule C.
+
+**Process** means to read, copy, ingest, index, transform, train on, evaluate, or otherwise operate on Licensed Material as input, context, or data in an AI workflow. Ordinary carriage of traffic, without taking part in the AI workflow's processing of that material, is outside this definition.
 
 ## 2. License Grant
 
@@ -88,7 +92,7 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.6-draft`.
+Schedule ID: `ncap-standard-0.7-draft`.
 
 The legal entities and any express scope limits determine the listings' effect under Section 1. The evidence and review information document the listing decisions.
 
@@ -102,13 +106,15 @@ A release may identify licensed components here by path and build target. If no 
 
 ## Schedule C. Restricted AI Systems
 
-Schedule ID: `ncap-systems-0.6-draft`.
+Schedule ID: `ncap-systems-0.7-draft`.
 
-Developer or publisher, specific product identifiers, and express scope limits determine each listing.
+Declared publication date: `2026-12-20`.
 
-| Developer and system | Kind | Specific identifiers | Express scope limits | Public sources |
-| --- | --- | --- | --- | --- |
-| Anthropic, PBC — All officially released Claude models (anthropic-claude-family) | model-family | anthropic-model-family:claude. Official releases through 2026-12-20 (inclusive). | No express limits | Anthropic identifies its Claude family. The listing covers that full officially released family through the stated date, including retired releases. The vendor documentation serves as provenance evidence. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/models/overview>) Anthropic documents first-party and hosting-provider identifiers for Claude models. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions>) |
-| Anthropic, PBC — Claude Code (anthropic-claude-code) | agent | product:claude-code, winget:Anthropic.ClaudeCode | No express limits | Anthropic documents the official agent, available interfaces, and third-party provider support. [Source dated 2026-12-20](<https://code.claude.com/docs/en/overview>) |
-| Anthropic, PBC — Claude Agent SDK (anthropic-claude-agent-sdk) | harness | npm:@anthropic-ai/claude-agent-sdk, pypi:claude-agent-sdk | No express limits | Anthropic identifies both SDK packages. [Source dated 2026-12-20](<https://code.claude.com/docs/en/agent-sdk/quickstart>) |
-| Anthropic, PBC — First-party Claude Messages API (anthropic-claude-messages-api) | hosted-service | endpoint:https://api.anthropic.com/v1/messages | No express limits | Anthropic identifies its first-party endpoint. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/api/messages/create>) |
+Developer or publisher, specific product identifiers, version policy, and express scope limits determine each listing.
+
+| Developer and system | Kind | Specific identifiers | Version policy | Express scope limits | Public sources |
+| --- | --- | --- | --- | --- | --- |
+| Anthropic, PBC — All officially released Claude models (anthropic-claude-family) | model-family | anthropic-model-family:claude | Released through 2026-12-20 (inclusive) | No express limits | Anthropic identifies its Claude family. The listing covers that full officially released family through the stated date, including retired releases. The vendor documentation serves as provenance evidence. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/models/overview>) Anthropic documents first-party and hosting-provider identifiers for Claude models. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions>) |
+| Anthropic, PBC — Claude Code (anthropic-claude-code) | agent | product:claude-code, winget:Anthropic.ClaudeCode | Released through 2026-12-20 (inclusive) | No express limits | Anthropic documents the official agent, available interfaces, and third-party provider support. [Source dated 2026-12-20](<https://code.claude.com/docs/en/overview>) |
+| Anthropic, PBC — Claude Agent SDK (anthropic-claude-agent-sdk) | harness | npm:@anthropic-ai/claude-agent-sdk, pypi:claude-agent-sdk | Released through 2026-12-20 (inclusive) | No express limits | Anthropic identifies both SDK packages. [Source dated 2026-12-20](<https://code.claude.com/docs/en/agent-sdk/quickstart>) |
+| Anthropic, PBC — First-party Claude Messages API (anthropic-claude-messages-api) | hosted-service | endpoint:https://api.anthropic.com/v1/messages | Released through 2026-12-20 (inclusive) | No express limits | Anthropic identifies its first-party endpoint. [Source dated 2026-12-20](<https://platform.claude.com/docs/en/api/messages/create>) |

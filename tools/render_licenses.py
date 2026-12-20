@@ -41,17 +41,23 @@ def schedule_rows(schedule):
 
 def system_schedule(schedule):
     lines = ['## Schedule C. Restricted AI Systems', '', f"Schedule ID: `{schedule['schedule_id']}`.", '',
-             'Developer or publisher, specific product identifiers, and express scope limits determine each listing.', '',
-             '| Developer and system | Kind | Specific identifiers | Express scope limits | Public sources |',
-             '| --- | --- | --- | --- | --- |']
+             f"Declared publication date: `{schedule['published_on']}`.", '',
+             'Developer or publisher, specific product identifiers, version policy, and express scope limits determine each listing.', '',
+             '| Developer and system | Kind | Specific identifiers | Version policy | Express scope limits | Public sources |',
+             '| --- | --- | --- | --- | --- | --- |']
     for system in schedule['restricted_systems']:
         name = table_cell(f"{system['developer']} — {system['product']} ({system['system_id']})")
         identifiers = ', '.join(table_cell(identifier) for identifier in system['identifiers'])
-        if system['kind'] == 'model-family':
-            identifiers += f". Official releases through {system['released_through']} (inclusive)."
-        lines.append(f"| {name} | {system['kind']} | {identifiers} | {scope_cell(system)} | {evidence_links(system['evidence'])} |")
+        policy = system['version_policy']
+        if policy == 'released-through':
+            policy = f"Released through {system['released_through']} (inclusive)"
+        elif policy == 'exact':
+            policy = 'Exact versions: ' + ', '.join(table_cell(version) for version in system['exact_versions'])
+        else:
+            policy = 'All versions, including future official versions'
+        lines.append(f"| {name} | {system['kind']} | {identifiers} | {policy} | {scope_cell(system)} | {evidence_links(system['evidence'])} |")
     if not schedule['restricted_systems']:
-        lines.append('| None | — | — | — | No systems listed. |')
+        lines.append('| None | — | — | — | — | No systems listed. |')
     return '\n'.join(lines)
 
 
