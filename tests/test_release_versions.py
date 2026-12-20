@@ -11,7 +11,7 @@ from tools.release_versions import release_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = {
-    'v0.5-draft': ('discussion-draft', 'Version 0.5 (discussion draft)'),
+    'v0.6-draft': ('discussion-draft', 'Version 0.6 (discussion draft)'),
     'v1.0-rc.1': ('release-candidate', 'Version 1.0 (release candidate 1)'),
     'v1.0': ('release', 'Version 1.0'),
     'v1.0.1': ('release', 'Version 1.0.1'),
@@ -23,7 +23,7 @@ class ReleaseVersionsTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix='ncap-release-test-')
         self.addCleanup(temporary.cleanup)
         self.repo = Path(temporary.name)
-        for folder in ('tools', 'templates', 'examples'):
+        for folder in ('tools', 'templates', 'examples', 'schemas'):
             shutil.copytree(ROOT / folder, self.repo / folder, ignore=shutil.ignore_patterns('__pycache__'))
 
     def tool(self, script, *args):
@@ -38,10 +38,10 @@ class ReleaseVersionsTest(unittest.TestCase):
     def set_edition(self, tag, status):
         schedule = json.loads((ROOT / 'Schedule-A.json').read_text(encoding='utf-8'))
         previous = schedule['release_tag'][1:]
-        for relative in ('Schedule-A.json', 'examples/release-license.json'):
+        for relative in ('Schedule-A.json', 'Schedule-C.json', 'examples/release-license.json'):
             value = (ROOT / relative).read_text(encoding='utf-8')
             value = value.replace(previous, tag[1:])
-            if relative == 'Schedule-A.json':
+            if relative in {'Schedule-A.json', 'Schedule-C.json'}:
                 updated = json.loads(value)
                 updated['status'] = status
                 value = json.dumps(updated)
@@ -55,7 +55,7 @@ class ReleaseVersionsTest(unittest.TestCase):
                 built = self.tool('render_licenses.py')
                 self.assertEqual(built.returncode, 0, built.stderr)
                 licenses = list(self.repo.glob('LICENSE-NCAP-*.md'))
-                self.assertEqual(len(licenses), 5)
+                self.assertEqual(len(licenses), 10)
                 for text in (path.read_text(encoding='utf-8') for path in licenses):
                     self.assertIn(f'\n{label}\n', text)
                     self.assertIn(f'-{tag[1:]}`', text)
@@ -93,6 +93,17 @@ class ReleaseVersionsTest(unittest.TestCase):
         for tag in ('v1', '1.0', 'v1.0-rc', 'v1.0-rc.0', 'v1.0.1.2', 'v01.0'):
             with self.subTest(tag=tag), self.assertRaises(ValueError):
                 release_metadata(tag)
+
+    def test_invalid_schedule_c_stops_all_output(self):
+        self.set_edition('v0.6-draft', 'discussion-draft')
+        path = self.repo / 'Schedule-C.json'
+        schedule = json.loads(path.read_text(encoding='utf-8'))
+        del schedule['restricted_systems'][0]['scope_limits']
+        path.write_text(json.dumps(schedule), encoding='utf-8')
+        result = self.tool('render_licenses.py')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('scope_limits', result.stderr)
+        self.assertEqual(list(self.repo.glob('LICENSE-NCAP-*.md')), [])
 
 
 if __name__ == '__main__':

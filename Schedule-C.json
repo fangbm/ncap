@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "schedule_id": "ncap-systems-0.6-draft",
+  "release_tag": "v0.6-draft",
+  "status": "discussion-draft",
+  "restricted_systems": [
+    {
+      "system_id": "anthropic-claude-family",
+      "developer": "Anthropic, PBC",
+      "kind": "model-family",
+      "product": "All officially released Claude models",
+      "identifiers": ["anthropic-model-family:claude"],
+      "released_through": "2026-12-20",
+      "scope_limits": null,
+      "evidence": [
+        { "as_of": "2026-12-20", "url": "https://platform.claude.com/docs/en/models/overview", "summary": "Anthropic identifies its Claude family. The listing covers that full officially released family through the stated date, including retired releases. The vendor documentation serves as provenance evidence." },
+        { "as_of": "2026-12-20", "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions", "summary": "Anthropic documents first-party and hosting-provider identifiers for Claude models." }
+      ]
+    },
+    {
+      "system_id": "anthropic-claude-code",
+      "developer": "Anthropic, PBC",
+      "kind": "agent",
+      "product": "Claude Code",
+      "identifiers": ["product:claude-code", "winget:Anthropic.ClaudeCode"],
+      "scope_limits": null,
+      "evidence": [
+        { "as_of": "2026-12-20", "url": "https://code.claude.com/docs/en/overview", "summary": "Anthropic documents the official agent, available interfaces, and third-party provider support." }
+      ]
+    },
+    {
+      "system_id": "anthropic-claude-agent-sdk",
+      "developer": "Anthropic, PBC",
+      "kind": "harness",
+      "product": "Claude Agent SDK",
+      "identifiers": ["npm:@anthropic-ai/claude-agent-sdk", "pypi:claude-agent-sdk"],
+      "scope_limits": null,
+      "evidence": [
+        { "as_of": "2026-12-20", "url": "https://code.claude.com/docs/en/agent-sdk/quickstart", "summary": "Anthropic identifies both SDK packages." }
+      ]
+    },
+    {
+      "system_id": "anthropic-claude-messages-api",
+      "developer": "Anthropic, PBC",
+      "kind": "hosted-service",
+      "product": "First-party Claude Messages API",
+      "identifiers": ["endpoint:https://api.anthropic.com/v1/messages"],
+      "scope_limits": null,
+      "evidence": [
+        { "as_of": "2026-12-20", "url": "https://platform.claude.com/docs/en/api/messages/create", "summary": "Anthropic identifies its first-party endpoint." }
+      ]
+    }
+  ]
+}

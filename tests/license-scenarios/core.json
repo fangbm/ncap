@@ -1,0 +1,552 @@
+[
+  {
+    "id": "component-remote-client-001",
+    "tier": "Component",
+    "mode": "entity-only",
+    "scenario": "Independent HTTPS client ships no copy of the service component.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "deployment": "hosted"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "4"
+    ]
+  },
+  {
+    "id": "component-bundle-001",
+    "tier": "Component",
+    "mode": "entity-only",
+    "scenario": "An otherwise compliant closed-source application includes a copy of the linked component.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": true,
+      "network_modified_interaction": false
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": true,
+      "relinking_required": true
+    },
+    "references": [
+      "4"
+    ]
+  },
+  {
+    "id": "entity-scope-normal-development-001",
+    "tier": "Permissive",
+    "mode": "entity-only",
+    "scenario": "A listed entity's affiliate uses the project for ordinary development under a hypothetical entry limited to model training.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "2",
+      "3.1"
+    ]
+  },
+  {
+    "id": "entity-scope-training-001",
+    "tier": "Permissive",
+    "mode": "entity-only",
+    "scenario": "The same affiliate conducts the model training identified by that hypothetical entry.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": true,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "2",
+      "3.1"
+    ]
+  },
+  {
+    "id": "entity-operator-training-001",
+    "tier": "Permissive",
+    "mode": "entity-only",
+    "scenario": "The listed operator itself trains on the materials in reliance on NCAP.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": true,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "2",
+      "3.1"
+    ]
+  },
+  {
+    "id": "first-party-api-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "A recipient knowingly submits material to the listed first-party Claude Messages API.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": true,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-messages-api",
+      "deployment": "hosted"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.2",
+      "3.6"
+    ]
+  },
+  {
+    "id": "third-party-cloud-entity-only-001",
+    "tier": "Permissive",
+    "mode": "entity-only",
+    "scenario": "The specified model runs on Bedrock, with no Schedule A relationship or pass-through on the assumed facts.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "third-party"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.2",
+      "3.6"
+    ]
+  },
+  {
+    "id": "third-party-cloud-system-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "The specified model processes the material on Bedrock, with no Schedule A relationship or pass-through.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "third-party"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "claude-code-with-unlisted-model-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "Listed Claude Code reads project files while using Qwen as the assumed backend.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-code",
+      "deployment": "local"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "independent-agent-listed-model-001",
+    "tier": "File",
+    "mode": "entity-and-system",
+    "scenario": "An independently developed agent sends material to the specifically listed model.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "third-party"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "listed-harness-local-model-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "The listed Agent SDK harness reads files while working with an otherwise unlisted local model.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-agent-sdk",
+      "deployment": "local"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "hypothetical-listed-quantization-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "A project has explicitly listed a hypothetical quantized build, and a user knowingly processes material with it offline.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "hypothetical_listing": true,
+      "deployment": "offline"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "3.6"
+    ]
+  },
+  {
+    "id": "unlisted-derivative-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "An unlisted, independently distilled model processes the material offline without participation by a listed system.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "deployment": "offline"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "3.6"
+    ]
+  },
+  {
+    "id": "independent-mcp-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "An independent MCP implementation and an independent agent using Qwen process the material, with no listed system in the chain.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "deployment": "local"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "3.6"
+    ]
+  },
+  {
+    "id": "installed-unused-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "Claude Code is installed but another tool performs all processing of the licensed files.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-code",
+      "deployment": "local"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "unknown-routing-switch-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "A router silently switches to the listed model and the user does not know it happened.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": false,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "third-party"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6"
+    ]
+  },
+  {
+    "id": "known-routing-continuation-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "After learning of the switch, the user continues sending the material to the listed model.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "third-party"
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.6",
+      "5"
+    ]
+  },
+  {
+    "id": "independent-grant-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "Separate valid permission expressly covers the processing and no NCAP rights are relied on.",
+    "facts": {
+      "relies_on_ncap": false,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.5",
+      "3.6"
+    ]
+  },
+  {
+    "id": "software-study-exception-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "Assume the specific offline study act is independently lawful under the applicable software-study exception.",
+    "facts": {
+      "relies_on_ncap": false,
+      "entity_exclusion_applies": false,
+      "system_listed": true,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "system_id": "anthropic-claude-family",
+      "deployment": "offline"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.5",
+      "3.6"
+    ]
+  },
+  {
+    "id": "network-eligible-001",
+    "tier": "Network",
+    "mode": "entity-and-system",
+    "scenario": "An eligible user interacts with a modified network version and the operator owes a public source offer.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": true
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": true,
+      "relinking_required": false
+    },
+    "references": [
+      "4"
+    ]
+  },
+  {
+    "id": "network-excluded-targeted-source-001",
+    "tier": "Network",
+    "mode": "entity-and-system",
+    "scenario": "A known excluded user asks for targeted source delivery from a modified network service.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": true,
+      "system_listed": false,
+      "system_processes_material": false,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": true
+    },
+    "expected": {
+      "permitted": false,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "3.2",
+      "3.3",
+      "4"
+    ]
+  },
+  {
+    "id": "future-family-release-001",
+    "tier": "Permissive",
+    "mode": "entity-and-system",
+    "scenario": "A Claude family model first offered after the Schedule C cutoff is used through a separate provider, with no other listed system or excluded party participating.",
+    "facts": {
+      "relies_on_ncap": true,
+      "entity_exclusion_applies": false,
+      "system_listed": false,
+      "system_processes_material": true,
+      "system_known": true,
+      "distributes_component": false,
+      "network_modified_interaction": false,
+      "deployment": "offline"
+    },
+    "expected": {
+      "permitted": true,
+      "source_required": false,
+      "relinking_required": false
+    },
+    "references": [
+      "1",
+      "3.6"
+    ]
+  }
+]

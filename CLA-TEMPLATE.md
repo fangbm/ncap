@@ -9,7 +9,9 @@ This template applies only when both parties accept a completed agreement. The p
 | Contributor and, if applicable, authority to sign for an organization | [legal name and capacity] |
 | Covered contribution | [pull request, commit hashes, paths, or signed attachment] |
 | Current NCAP tier and exact identifier | [tier and LicenseRef] |
+| Current exclusion mode | [Entity-only or Entity + System] |
 | Current Schedule A ID | [exact schedule ID] |
+| Current Schedule C ID | [exact schedule ID, or not adopted] |
 
 ## 1. Rights and ownership
 
@@ -19,11 +21,12 @@ You retain ownership of your contribution. You confirm that you have authority t
 
 You grant the project recipient a worldwide, royalty-free, nonexclusive copyright license to reproduce, modify, distribute, and authorize recipients to exercise those rights in the identified contribution as part of the project under the identified current NCAP tier and attached schedule. The project recipient may exercise the grant for future project releases within the scope you select below. This agreement does not transfer copyright.
 
-Select exactly one option. If no option is selected, option A applies. If more than one is selected, clarify the selection before relying on any future permission.
+Select exactly one option. If no option is selected, option A applies. If more than one is selected, clarify the selection before relying on any future permission. Moving from Entity-only to Entity + System requires separate express consent. A grant covering Schedule A updates alone does not authorize Schedule C changes.
 
 - [ ] **A. Current terms only.** No permission to release the contribution under a different NCAP edition or Schedule A is granted by this agreement.
-- [ ] **B. Future schedules only.** The project recipient may publish the contribution in future releases of the named project under the same substantive NCAP license text and tier with a revised Schedule A and the identifier required for that schedule. This includes adding or removing listed entities in accordance with the stated listing criteria and the project's documented review process.
-- [ ] **C. Future editions of the same tier.** The project recipient may publish the contribution in future releases of the named project under later editions of the same NCAP tier and their attached schedules, including changes to the grant and conditions. Before exercising this authority, make the exact new terms available with the release. This option does not permit a move to a different tier or license family.
+- [ ] **B. Future Schedule A updates only.** The project recipient may publish the contribution under the same substantive NCAP license text, tier and mode with a revised Schedule A and the corresponding identifier. Schedule C, where adopted, retains the same operative scope. This includes adding or removing entities in accordance with the stated listing criteria and review process.
+- [ ] **C. Future editions of the same tier and mode.** The project recipient may publish the contribution under later editions of the same tier and mode, including other changes to the grant and conditions. This option does not authorize a substantive change to Schedule C. Before exercising this authority, make the exact new terms available with the release.
+- [ ] **D. Future Schedule A and C updates in the current Entity + System edition.** Available only when the contribution is already granted under Entity + System. The project recipient may publish the contribution under the same edition, tier and mode with revised schedules and corresponding identifiers, including changes to entities, the listed systems and the scope of their entries, pursuant to the documented listing and review process.
 
 Any authorized future grant applies to releases issued under those future terms. Prior grants remain available according to their own terms. Nothing here authorizes relicensing contributions that are not identified in this agreement.
 

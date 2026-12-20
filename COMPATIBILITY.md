@@ -24,7 +24,7 @@ GPLv3 §§5, 7, 10 and 12 explain whole-work distribution, additional terms, dow
 
 ## Combining NCAP tiers and editions
 
-Section 2.5 of v0.5 permits a combined Integrated Program to carry a more reciprocal standard tier from the same edition when the schedules identify the same legal entities and substantively the same limits on exclusion, and the distributor holds the necessary rights for all parts. Differences in evidence, links, schedule identifiers, or review history are irrelevant to that comparison. An operative date limiting an exclusion still matters. The grant for an independently available upstream part remains exercisable under its original terms. Ship each upstream license and its original schedule with the combination, preserve attribution, and label both the whole and its parts. The table assumes that copyright permits the integration in the first place and that no third-party grant conflicts with the selected terms.
+Section 2.5 of v0.6 permits a combined Integrated Program to carry a more reciprocal standard tier from the same edition when the schedules have substantively equivalent entity and system restrictions and the distributor holds the necessary rights for all parts. Compare who and what is restricted, the covered acts and express limits. Differences in evidence, links, schedule identifiers, or review history are irrelevant to that comparison. An operative date limiting an exclusion still matters. The grant for an independently available upstream part remains exercisable under its original terms. Ship each upstream license and its original applicable schedules with the combination, preserve attribution, and label both the whole and its parts.
 
 | Combination | Treatment |
 | --- | --- |
@@ -34,8 +34,14 @@ Section 2.5 of v0.5 permits a combined Integrated Program to carry a more recipr
 | Network v0.2 + Network v0.3 | A later edition does not relicense either older part. Keep separable parts under their own versions. For an integrated whole, confirm that all applicable grants and obligations can coexist, or obtain compatible grants from the relevant rights holders. |
 | Same edition, Schedule A differs only in citations or review history | The schedules satisfy the equivalence requirement if the legal entities and limits on each exclusion have the same effect. Preserve both original schedules. If multiple tiers apply, Section 2.5 permits the more reciprocal tier for the integrated whole. |
 | Same edition, Schedule A excludes different entities or has different scope limits | Apply each attached schedule to its own covered part. For an Integrated Program requiring a single grant, obtain authority covering the intended common schedule or keep the parts independent. A recipient can be ineligible for a required part while retaining rights in other parts under their individual grants. |
+| Same edition, Entity-only + Entity + System with a nonempty Schedule C | Section 2.5 does not authorize imposing tool restrictions on the Entity-only part. Keep separately usable parts under their existing terms or obtain authority to put the integrated whole under the proposed restrictions. |
+| Same edition, two System texts with different identifiers or evidence | Compare which systems and acts the entries actually cover. Verified aliases of the same identified system and changed citations can be equivalent. A new model version, derivative, or additional harness may change the operative scope. Preserve both original schedules. |
 
 Do not add operators to an upstream exclusion list by taking the union of lists and describing it as the upstream license. Do not replace two schedules with their intersection either. A combined artifact may be subject to all applicable component terms in parallel. That fact does not amend any grant. A common schedule or newer edition for existing contributions requires authority from their rights holders. [Contributor and relicensing guidance](CONTRIBUTING.md)
+
+## Applying scoped exclusions and tool restrictions
+
+If Schedule A excludes an entity for model training only, the same limit applies to affiliates, successors, and representatives covered through that entry. Ordinary software development remains outside that entry. A separate applicable listing or a knowing use of an identified system under Schedule C may still affect the act. A workflow with an independent agent and a listed model, or a listed harness and an unlisted model, engages Section 3.6 when the listed part actually processes the material under the stated grant. An installed but unused tool and an independent implementation of MCP are outside that rule. The [review scenarios](tests/license-scenarios/) state these facts explicitly.
 
 ## Applying the integrated-program test
 

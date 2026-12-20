@@ -22,7 +22,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-      - name: Test supported release formats
+      - name: Install schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ncap-venv"
+          "$RUNNER_TEMP/ncap-venv/bin/python" -m pip install -r requirements.txt
+          printf '%s\n' "$RUNNER_TEMP/ncap-venv/bin" >> "$GITHUB_PATH"
+      - name: Test release formats, schedule validation, and scenarios
         run: python3 -m unittest discover -s tests
       - name: Verify generated license texts
         run: |

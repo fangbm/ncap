@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCAP Schedule A",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schedule_id", "release_tag", "status", "license_files", "listed_operators"],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "schedule_id": { "$ref": "#/$defs/nonblank" },
+    "release_tag": { "$ref": "#/$defs/nonblank" },
+    "status": { "enum": ["discussion-draft", "release-candidate", "release"] },
+    "license_files": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "additionalProperties": { "$ref": "#/$defs/nonblank" }
+    },
+    "listed_operators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["legal_name", "scope_limits", "record_type", "next_review_by", "evidence"],
+        "properties": {
+          "legal_name": { "$ref": "#/$defs/nonblank" },
+          "scope_limits": { "$ref": "#/$defs/scope" },
+          "record_type": { "$ref": "#/$defs/nonblank" },
+          "next_review_by": { "type": "string", "format": "date" },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/evidence" },
+            "allOf": [
+              { "contains": { "properties": { "criterion": { "const": "access-control" } } } },
+              { "contains": { "properties": { "criterion": { "const": "internal-external-capability-difference" } } } }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonblank": { "type": "string", "pattern": "\\S" },
+    "scope": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/nonblank" }] },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion", "as_of", "url", "summary"],
+      "properties": {
+        "criterion": { "enum": ["access-control", "internal-external-capability-difference"] },
+        "as_of": { "type": "string", "format": "date" },
+        "url": { "type": "string", "pattern": "^https?://[^/\\s?#]+" },
+        "summary": { "$ref": "#/$defs/nonblank" },
+        "policy_status": { "$ref": "#/$defs/nonblank" }
+      }
+    }
+  }
+}
