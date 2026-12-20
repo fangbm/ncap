@@ -1,12 +1,12 @@
 # NO CAPTURE Software Licenses
 
-Version 0.4 is a discussion draft of five software licenses for general-purpose code repositories. All five use the same exclusion rules and prohibit knowing pass-through. The tiers differ in how much source code must be shared and when.
+Version 0.5 is a discussion draft of five software licenses for general-purpose code repositories. All five use the same exclusion rules and prohibit knowing pass-through. The tiers differ in how much source code must be shared and when.
 
 | Draft license | Source obligation | Structural reference |
 | --- | --- | --- |
 | [NCAP-Permissive](LICENSE-NCAP-Permissive.md) | Allows closed-source distribution. Preserve the license, copyright notices, and exclusion schedule. | [MIT](https://opensource.org/license/mit) |
 | [NCAP-File](LICENSE-NCAP-File.md) | Share source files that contain licensed code when distributing those files or binaries built from them. | [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) |
-| [NCAP-Component](LICENSE-NCAP-Component.md) | Share the modified component when distributing it. Independent applications may remain closed if users can replace the component. | [LGPLv3](https://opensource.org/license/lgpl-3-0) |
+| [NCAP-Component](LICENSE-NCAP-Component.md) | Share the modified component when distributing it. A distributed combined application can remain closed if users can replace the component. Remote clients that ship no component do not trigger relinking. | [LGPLv3](https://opensource.org/license/lgpl-3-0) |
 | [NCAP-Program](LICENSE-NCAP-Program.md) | Share the complete corresponding source when distributing an integrated program based on the original. | [GPLv3](https://opensource.org/license/gpl-3-0) |
 | [NCAP-Network](LICENSE-NCAP-Network.md) | Also offer eligible remote users the corresponding source of the modified version they interact with, even without distributing copies. | [AGPLv3](https://opensource.org/license/agpl-3.0) |
 

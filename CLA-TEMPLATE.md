@@ -25,7 +25,13 @@ Select exactly one option. If no option is selected, option A applies. If more t
 - [ ] **B. Future schedules only.** The project recipient may publish the contribution in future releases of the named project under the same substantive NCAP license text and tier with a revised Schedule A and the identifier required for that schedule. This includes adding or removing listed entities in accordance with the stated listing criteria and the project's documented review process.
 - [ ] **C. Future editions of the same tier.** The project recipient may publish the contribution in future releases of the named project under later editions of the same NCAP tier and their attached schedules, including changes to the grant and conditions. Before exercising this authority, make the exact new terms available with the release. This option does not permit a move to a different tier or license family.
 
-Any authorized future grant applies to releases issued under those future terms. Prior grants remain available according to their own terms. This agreement grants no patent rights beyond those independently granted under the applicable NCAP license or another written agreement. If a future edition would require a patent grant beyond that authority, obtain separate permission before relying on it. Nothing here authorizes relicensing contributions that are not identified in this agreement.
+Any authorized future grant applies to releases issued under those future terms. Prior grants remain available according to their own terms. Nothing here authorizes relicensing contributions that are not identified in this agreement.
+
+## 3. Patent grant for accepted contributions
+
+For contributions under NCAP v0.5 or a later edition with the network operation trigger, you confirm the limited patent grant in Section 2.2 of the identified edition when the contribution is accepted and either distributed or deployed as part of an operating network service. The grant extends to the project recipient and other eligible recipients identified by that section and is subject to the patent litigation provision of that edition. A service deployment can trigger this grant without distributing copies to service users.
+
+For a contribution under earlier terms, this agreement does not add a patent trigger for network operation. If use in an operating network service or a later edition would require patent rights beyond those granted under the applicable edition or a separate written agreement, obtain express permission for those rights before relying on them. A choice under Section 2 of this agreement does not expand the patent grant by itself.
 
 | Acceptance | Signature and date |
 | --- | --- |

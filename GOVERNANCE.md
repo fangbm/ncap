@@ -11,7 +11,7 @@ The repository owner or designated maintainers review proposals and record decis
 1. **Open a record.** File a repository issue if the tracker is available to you, or submit the same information through the contact channel published with the distribution. Identify the legal entity, requested action, affected services and policy dates. Include dated, publicly verifiable sources for both the access-control and internal/external capability findings in Section 1, with contrary evidence and any available alternatives. Allegations alone are insufficient.
 2. **Invite a response.** For a proposed new listing or materially revised basis, make the nonconfidential proposal available for review and allow at least 14 calendar days for comments. Where contact details are publicly available, notify the affected operator of the proposal and response route. Record whether notice reached the operator. Do not publish private correspondence or personal information without authorization.
 3. **Decide and record.** Record the sources, findings for each criterion, responses considered, decision date, reviewer, and intended schedule ID in the proposal record. If either criterion is not supported, decline a proposed listing or remove it from the next schedule. An operator's own policy announcement can support a draft listing. Record whether the policy is announced or in force, distinguish fallback from comparable access, and use the most recent evidence available.
-4. **Release a snapshot.** Create a new schedule ID, update the attached schedules and `Schedule-A.json` consistently, and publish them under a new tag or equivalent immutable revision. A listing can be edited in a draft proposal. It takes effect for an adopter when the adopter attaches that schedule to a release. Previously attached schedules remain the record for those releases. Individual rights holders can issue separate permission where appropriate.
+4. **Release a snapshot.** Create a new schedule ID, update the attached schedules and `Schedule-A.json` consistently, and publish them under a new tag or equivalent immutable revision. List the legal entity and any express limits on its exclusion separately from evidence and review records. In the JSON, use `scope_limits` for operative limits and `evidence` for explanatory material. A listing takes effect for an adopter when the adopter attaches that schedule to a release. Previously attached schedules remain the record for those releases. Individual rights holders can issue separate permission where appropriate.
 
 ## Appeals and periodic review
 
@@ -21,7 +21,7 @@ Review every active listing at least every six months and sooner when reliable e
 
 ## Draft review record · Anthropic, PBC
 
-`ncap-standard-0.4-draft` retains the listing provisionally. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
+`ncap-standard-0.5-draft` carries forward the provisional listing and evidence from v0.4. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
 
 | Question | Evidence and assessment |
 | --- | --- |

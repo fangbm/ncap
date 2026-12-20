@@ -1,8 +1,8 @@
 # NO CAPTURE File License
 
-Version 0.4 (discussion draft)
+Version 0.5 (discussion draft)
 
-`SPDX-License-Identifier: LicenseRef-NCAP-File-0.4-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-File-0.5-draft`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -37,7 +37,7 @@ The grant above covers copyright and similar rights the rights holder can licens
 
 ### 2.2 Patent grant
 
-Subject to this License, each person or entity that releases its own material under this License, or submits a contribution for inclusion under this License that is accepted and distributed, grants each eligible recipient a worldwide, nonexclusive, royalty-free patent license for the life of the relevant patents. The grant permits making, having made, using, offering for sale, selling, importing, and otherwise transferring the Licensed Material. It covers only claims the grantor can license that are necessarily infringed by its own contribution alone or by that contribution as incorporated into the version to which it was submitted. It does not extend to claims infringed solely because of a later modification or a separate combination. A person distributes no patent rights on behalf of another party merely by redistributing a copy.
+Subject to this License, each person or entity that releases its own material under this License, or submits a contribution for inclusion under this License that is accepted and either distributed or deployed as part of an operating network service, grants each eligible recipient a worldwide, nonexclusive, royalty-free patent license for the life of the relevant patents. Eligible recipients include a project operator that receives the contribution and deploys it in the service. The grant applies even if no copies are distributed to service users. The grant permits making, having made, using, offering for sale, selling, importing, and otherwise transferring the Licensed Material. It covers only claims the grantor can license that are necessarily infringed by its own contribution alone or by that contribution as incorporated into the version to which it was submitted. It does not extend to claims infringed solely because of a later modification or a separate combination. A person distributes no patent rights on behalf of another party merely by redistributing a copy. Source provision for network operation is governed by Section 4.
 
 ### 2.3 Patent litigation
 
@@ -51,9 +51,9 @@ When the same recipient ceases to be excluded, its suspended rights automaticall
 
 ### 2.5 Combining NCAP Tiers
 
-You may include Licensed Material in an Integrated Program and license the combined whole under a more reciprocal standard NCAP tier when both texts are from the same NCAP edition as this License, their attached Schedule A texts are identical, and you have permission to use and distribute the other parts on those terms. The order from least to most reciprocal is Permissive, File, Component, Program, and Network. This permission includes applying the selected tier's source obligations to the combined whole as that tier provides, including its obligations for network operation where applicable.
+You may include Licensed Material in an Integrated Program and license the combined whole under a more reciprocal standard NCAP tier when both texts are from the same NCAP edition as this License, their attached Schedule A entries identify the same legal entities and substantively the same limits on exclusion, and you have permission to use and distribute the other parts on those terms. Compare the legal effect of the listings rather than their order or wording. Differences confined to schedule identifiers, evidence, citations, review dates, or explanatory records do not affect this permission. A date or other condition that expressly limits the scope of a listing is part of that listing's legal effect. The order from least to most reciprocal is Permissive, File, Component, Program, and Network. This permission includes applying the selected tier's source obligations to the combined whole as that tier provides, including its obligations for network operation where applicable.
 
-Preserve each upstream copyright notice, license text, and attached schedule. Identify the license of the combined whole and the original terms for its parts. For a recipient exercising rights in an independently available upstream part under its original grant, the tier selected for the combination imposes no additional conditions. This permission does not cover a different edition, a different Schedule A, or a change to other substantive terms. Each license continues to govern the material it covers where the required combination permission is unavailable. This section does not authorize an expanded exclusion list for any upstream material.
+Preserve each upstream copyright notice, license text, and original attached schedule, including its explanatory material. Identify the license of the combined whole and the original terms for its parts. For a recipient exercising rights in an independently available upstream part under its original grant, the tier selected for the combination imposes no additional conditions. This permission does not cover a different edition, differences in who is excluded or the scope of an exclusion, or a change to other substantive terms. Each license continues to govern the material it covers where the required combination permission is unavailable. This section does not authorize an expanded exclusion list for any upstream material.
 
 ## 3. Exclusion and Prohibition on Pass-Through
 
@@ -87,11 +87,13 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.4-draft`.
+Schedule ID: `ncap-standard-0.5-draft`.
 
-| Legal entity | Public basis for listing |
-| --- | --- |
-| Anthropic, PBC | The SEC-filed prospectus states that more than 11,900 customers generated at least USD 100,000 each in trailing twelve-month revenue. This supports the assessment of service reach. [Source dated 2026-09-30](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) Anthropic announced pretraining research restrictions on the next Opus and stated that internal research models do not have those restrictions. An older-model fallback and selected evaluator access are documented. Neither establishes that ordinary external researchers have practical access to comparable capabilities for the affected tasks; equivalence after launch remains unverified. [Source dated 2026-12-18](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
+The legal entities and any express scope limits determine the listings' effect under Section 1. The evidence and review information document the listing decisions.
+
+| Legal entity | Express scope limits | Public basis for listing |
+| --- | --- | --- |
+| Anthropic, PBC | None | The SEC-filed prospectus states that more than 11,900 customers generated at least USD 100,000 each in trailing twelve-month revenue. This supports the assessment of service reach. [Source dated 2026-09-30](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) Anthropic announced pretraining research restrictions on the next Opus and stated that internal research models do not have those restrictions. An older-model fallback and selected evaluator access are documented. Neither establishes that ordinary external researchers have practical access to comparable capabilities for the affected tasks; equivalence after launch remains unverified. [Source dated 2026-12-18](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
 
 ## Schedule B. Licensed Components
 

@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*-draft']
+    tags: ['v[0-9]*.[0-9]*']
   delete:
   schedule:
     - cron: '23 4 * * *'
@@ -15,15 +15,22 @@ permissions:
 
 jobs:
   verify:
-    if: github.event_name != 'delete' || (github.event.ref_type == 'tag' && endsWith(github.event.ref, '-draft'))
+    if: github.event_name != 'delete' || github.event.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
+      - name: Test supported release formats
+        run: python3 -m unittest discover -s tests
       - name: Verify generated license texts
-        run: python3 tools/render_licenses.py --check
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            python3 tools/render_licenses.py --check --tag "${GITHUB_REF#refs/tags/}"
+          else
+            python3 tools/render_licenses.py --check
+          fi
       - name: Verify release tags against the append-only lock
         env:
           NCAP_BASELINE: ${{ github.event.pull_request.base.sha || github.event.before }}

@@ -1,18 +1,19 @@
 {
   "schema_version": 1,
-  "schedule_id": "ncap-standard-0.4-draft",
-  "release_tag": "v0.4-draft",
+  "schedule_id": "ncap-standard-0.5-draft",
+  "release_tag": "v0.5-draft",
   "status": "discussion-draft",
   "license_files": {
-    "LicenseRef-NCAP-Permissive-0.4-draft": "LICENSE-NCAP-Permissive.md",
-    "LicenseRef-NCAP-File-0.4-draft": "LICENSE-NCAP-File.md",
-    "LicenseRef-NCAP-Component-0.4-draft": "LICENSE-NCAP-Component.md",
-    "LicenseRef-NCAP-Program-0.4-draft": "LICENSE-NCAP-Program.md",
-    "LicenseRef-NCAP-Network-0.4-draft": "LICENSE-NCAP-Network.md"
+    "LicenseRef-NCAP-Permissive-0.5-draft": "LICENSE-NCAP-Permissive.md",
+    "LicenseRef-NCAP-File-0.5-draft": "LICENSE-NCAP-File.md",
+    "LicenseRef-NCAP-Component-0.5-draft": "LICENSE-NCAP-Component.md",
+    "LicenseRef-NCAP-Program-0.5-draft": "LICENSE-NCAP-Program.md",
+    "LicenseRef-NCAP-Network-0.5-draft": "LICENSE-NCAP-Network.md"
   },
   "listed_operators": [
     {
       "legal_name": "Anthropic, PBC",
+      "scope_limits": null,
       "record_type": "provisional-draft-listing",
       "next_review_by": "2027-03-20",
       "evidence": [
