@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "schedule_id": "ncap-standard-0.2-draft",
+  "release_tag": "v0.2-draft",
+  "status": "discussion-draft",
+  "license_files": {
+    "LicenseRef-NCAP-Permissive-0.2-draft": "LICENSE-NCAP-Permissive.md",
+    "LicenseRef-NCAP-File-0.2-draft": "LICENSE-NCAP-File.md",
+    "LicenseRef-NCAP-Component-0.2-draft": "LICENSE-NCAP-Component.md",
+    "LicenseRef-NCAP-Program-0.2-draft": "LICENSE-NCAP-Program.md",
+    "LicenseRef-NCAP-Network-0.2-draft": "LICENSE-NCAP-Network.md"
+  },
+  "listed_operators": [
+    {
+      "legal_name": "Anthropic, PBC",
+      "record_type": "carried-forward-draft-listing",
+      "next_review_by": "2027-06-20",
+      "evidence": [
+        {
+          "criterion": "access-control",
+          "as_of": "2026-09-30",
+          "url": "https://ipo.anthropic.com/documents/us/prospectus.pdf#page=23",
+          "summary": "The company reports more than 11,900 customers with at least USD 100,000 in trailing twelve-month revenue. It offers general-purpose models and API access."
+        },
+        {
+          "criterion": "internal-external-capability-difference",
+          "as_of": "2026-12-18",
+          "policy_status": "announced",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "summary": "Announced pretraining research restrictions on the next Opus model and stated that internal research models do not have those restrictions. The announcement describes an earlier-model fallback for some requests."
+        }
+      ]
+    }
+  ]
+}

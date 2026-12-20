@@ -1,0 +1,3 @@
+# Install at the root of your own host. Adjust the versioned path.
+User-agent: ClaudeBot
+Disallow: /widget/releases/1.2.3/
