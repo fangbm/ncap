@@ -1,6 +1,6 @@
 # NO CAPTURE Software Licenses
 
-Version 0.2 is a discussion draft of five software licenses for general-purpose code repositories. All five exclude the same AI platform operators and prohibit knowing pass-through. The tiers differ in how much source code must be shared and when.
+Version 0.3 is a discussion draft of five software licenses for general-purpose code repositories. All five use the same exclusion rules and prohibit knowing pass-through. The tiers differ in how much source code must be shared and when.
 
 | Draft license | Source obligation | Structural reference |
 | --- | --- | --- |
@@ -20,8 +20,10 @@ A maintainer can publish a repository or package without screening every downloa
 
 ## Using the drafts
 
-Choose one complete text after reviewing it for your project. Identify the copyright holders, place the text in `LICENSE`, and ship the corresponding Schedule A with each release. The component, program, and network drafts can identify component boundaries by path and build target in Schedule B. The [publishing guide](TDM.md) includes release metadata and optional text and data mining signals for a host you control. Consult the [compatibility guide](COMPATIBILITY.md) before integrating third-party code.
+Choose one complete text after reviewing it for your project. Identify the copyright holders, place the text in `LICENSE`, and ship the corresponding Schedule A with each release. The component, program, and network drafts can identify component boundaries by path and build target in Schedule B. The [publishing guide](TDM.md) covers GitHub, release metadata, and optional text and data mining signals. Consult the [compatibility guide](COMPATIBILITY.md) before integrating third-party code and the [contribution guide](CONTRIBUTING.md) before changing the terms for contributed code.
 
 These are source-available license drafts. Their party-based exclusions do not meet [Section 5 of the Open Source Definition](https://opensource.org/osd#5-no-discrimination-against-persons-or-groups). An earlier valid license and any applicable statutory exceptions continue to operate under their own terms. These drafts have not received jurisdiction-specific legal review.
 
 The [license texts themselves are available under CC0](TEMPLATE-LICENSE.md).
+
+The five Markdown texts are generated from the [shared template](templates/LICENSE.md), [tier clauses](templates/reciprocity/) and [versioned schedule](Schedule-A.json). The [contribution guide](CONTRIBUTING.md) describes the generation and release checks.

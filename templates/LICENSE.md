@@ -1,0 +1,80 @@
+# NO CAPTURE {{tier}} License
+
+Version {{version}} (discussion draft)
+
+`SPDX-License-Identifier: {{license_identifier}}`
+
+Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
+
+Copyright (c) [year] [rights holder]
+
+## 1. Definitions
+
+**Licensed Material** means the code and accompanying files to which a rights holder expressly applies this License, including documentation, tests, configuration, build scripts, and assets. Third-party material is governed by its own applicable license notices. Merely sharing a repository, distribution package, or device with Licensed Material does not make a file Licensed Material.
+
+**Distribute** means to deliver a copy or enable another person or legal entity to obtain a copy, including by download, by delivery of an installer, or by delivery to an affiliate. Interacting with a running program over a network does not constitute distribution when the user receives no copy of the program.
+
+For the purpose of deciding whether to list, retain, or remove an operator in Schedule A, an **AI Platform Operator** is an operator that makes a general-purpose AI model, API, or agent service available to external users, operates or materially controls that offering, and meets both of the following conditions:
+
+1. It has significant control over access to general-purpose AI services or AI-assisted research and development. An example is the ability to unilaterally determine which key research and development capabilities are available to third parties that widely rely on its service. The determination must be supported by publicly verifiable evidence of service reach, market position, or customer dependence.
+2. Through public policy, service terms, or systematic technical restrictions, it materially impedes external users from conducting a category of independent AI research and development or independently evaluating its systems, while retaining the corresponding capability for its own corporate group and providing no practically accessible route of comparable capability to external users. Generally applicable safety measures and restrictions required by law do not, by themselves, satisfy this condition.
+
+**Excluded Party** means a legal entity listed in the Schedule A attached to the release at issue, a legal successor to its relevant business, an entity that controls, is controlled by, or is under common control with that listed entity at the time of the relevant act, or a person or entity acting on behalf of, under the direction of, or specifically processing Licensed Material for any of those parties in connection with the act. **Control** means directly or indirectly holding a majority of voting rights or having the power to direct management. An investment, employment, customer, or supplier relationship alone does not establish exclusion. A person's exclusion as a representative is limited to acts performed in that capacity.
+
+The AI Platform Operator criteria govern listing decisions only. A legal entity listed in the attached Schedule A remains excluded for that release even if it later ceases to meet the criteria. Meeting the criteria does not by itself exclude an unlisted operator. Additions and removals apply only to releases that adopt the revised schedule under a valid grant from the relevant rights holders. The schedule identifies listed entities by legal name. Product names, URLs, and crawler names may assist identification. In case of a discrepancy between the attached schedule and a machine-readable copy, the attached schedule controls.
+
+## 2. License Grant
+
+For the duration of the licensed rights, the rights holder grants recipients other than Excluded Parties a worldwide, royalty-free, nonexclusive license to use, run, reproduce, modify, combine, publish, distribute, and sell the Licensed Material, subject to this License.
+
+Each eligible downstream recipient receives an offer of this License directly from the relevant rights holder. A distributor may set separate terms for its independent material and services. The Licensed Material remains subject to this License.
+
+### 2.1 Copyright and other rights
+
+The grant above covers copyright and similar rights the rights holder can license. Rights that may lawfully be exercised without this License, or that are independently granted under another valid authorization, may be exercised under the applicable law or authorization. Trademark rights are reserved.
+
+### 2.2 Patent grant
+
+Subject to this License, each person or entity that releases its own material under this License, or submits a contribution for inclusion under this License that is accepted and distributed, grants each eligible recipient a worldwide, nonexclusive, royalty-free patent license for the life of the relevant patents. The grant permits making, having made, using, offering for sale, selling, importing, and otherwise transferring the Licensed Material. It covers only claims the grantor can license that are necessarily infringed by its own contribution alone or by that contribution as incorporated into the version to which it was submitted. It does not extend to claims infringed solely because of a later modification or a separate combination. A person distributes no patent rights on behalf of another party merely by redistributing a copy.
+
+### 2.3 Patent litigation
+
+If a recipient files or asserts a patent infringement claim in a legal proceeding, including a cross-claim or counterclaim, alleging that the Licensed Material as received or a contribution incorporated into it infringes a patent, the patent grants to that recipient under this License for the Licensed Material at issue terminate when the claim is asserted. This section does not terminate copyright grants. A defense that alleges only invalidity or noninfringement does not trigger termination. A patent grant terminated under this section may be restored only by the relevant patent grantor's express written authorization.
+
+## 3. Exclusion and Prohibition on Pass-Through
+
+1. **Scope of exclusion.** This License grants no permission to an Excluded Party. The exclusion applies to commercial or noncommercial acts to the extent that permission from the rights holder is required, including copying, modifying, running, building, incorporating into a product, providing hosted operation, redistributing, crawling, indexing, training, fine-tuning, distilling, generating training data, and evaluating. A product, API, crawler, or automated workflow is identified by its operator or the party that actually commissions its work. The rights holder expressly reserves, as against Excluded Parties, any text and data mining rights the rights holder may reserve under applicable law.
+2. **No knowing pass-through.** A recipient must not knowingly distribute Licensed Material or grant rights in it to an Excluded Party, directly or through an intermediary. A recipient must not process Licensed Material on behalf of an Excluded Party for an act described in paragraph 1, or operate a service specifically for such a party to run, train on, or evaluate the Licensed Material. The same conditions apply to delivery through a contractor, gateway, or procurement intermediary. Independent developers may choose their own tools. Knowingly submitting Licensed Material to an Excluded Party for processing is subject to this paragraph, including when the service promises zero retention or no training.
+3. **Public availability.** Making a copy available to the general public through a repository, mirror, package registry, or website does not by itself constitute pass-through. This License does not require verifying downloaders' identities or actively tracking all downstream recipients. Public availability confers no license on an Excluded Party. Ordinary use of an independently operated service, without obtaining the Licensed Material or rights to dispose of it, does not by itself constitute pass-through. This paragraph does not excuse targeted delivery or operation on behalf of an Excluded Party.
+4. **Preservation of notices.** A distributor must accompany copies, including versions containing substantial protected portions of the Licensed Material, with the copyright notices, the complete text of this License, and the applicable Schedule A. For binary distributions, these may be provided in a license file or legal notice delivered with the distribution. A distributor must not impose terms on the Licensed Material that prevent a recipient from exercising the rights granted under this License.
+5. **Statutory exceptions and independent grants.** This License governs acts performed in reliance on its grants. It imposes no condition on an act that may lawfully be performed without those grants, including under an applicable fair use, fair dealing, or text and data mining exception, or under independent authorization covering the act. Access, use of a tool, or publication of a notice alone does not create a separate contract. Training or evaluation does not by itself bring model weights, outputs, or evaluation results within this License. Protected portions of the Licensed Material reproduced in those artifacts remain subject to the rights and exceptions that apply to those portions.
+
+## 4. Source Obligations
+
+{{source_obligations}}
+
+## 5. Termination, Reinstatement, and Interpretation
+
+If you violate a condition of this License, your rights under it from the affected rights holder terminate automatically. Your violation does not terminate the rights of compliant downstream recipients.
+
+If you are eligible for the grant and stop the violation and take reasonable corrective steps, your rights from that holder resume provisionally on cure. While reinstatement is provisional, the holder may end it by express written notice identifying the violation. Reinstatement becomes permanent if the holder gives no written notice identifying the violation before the end of 60 days after cure. If the holder sends you its first notice under this License, reinstatement becomes permanent when you cure within 30 days of receiving that notice. In other cases the holder may expressly reinstate rights in writing.
+
+Corrective steps may include restoring notices or offering the required source for affected releases, or stopping prohibited supply and directing any party acting under your instructions to cease the unauthorized activity and return or remove improperly supplied copies where practicable. A notice should identify the material and release, the relevant provision, and the conduct to be corrected. Cure does not remove liability for past acts. Reinstatement cannot grant rights to Excluded Parties or restore patent rights terminated under Section 2.3.
+
+If a provision is unenforceable, it is to be adjusted to the minimum extent necessary or, if no adjustment is available, severed. The remainder continues in effect. The unenforceability of an exclusion as applied to a particular act does not itself imply a broader license grant. Mandatory law and applicable statutory exceptions prevail.
+
+## 6. Warranty and Liability
+
+To the fullest extent permitted by applicable law, the Licensed Material is provided as is, without express or implied warranties, including warranties of merchantability, fitness for a particular purpose, and noninfringement. To the same extent, the rights holder is not liable for damages arising from the Licensed Material or its use. This section does not limit or exclude liability that cannot lawfully be limited or excluded.
+
+## Schedule A. Listed Operators
+
+Schedule ID: `{{schedule_id}}`.
+
+| Legal entity | Public basis for listing |
+| --- | --- |
+{{schedule_rows}}
+
+## Schedule B. Licensed Components
+
+A release may identify licensed components here by path and build target. If no components are listed, the default component boundaries in Section 4 apply where relevant. This schedule is unnecessary for a tier without a component provision.

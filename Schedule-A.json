@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "schedule_id": "ncap-standard-0.2-draft",
-  "release_tag": "v0.2-draft",
+  "schedule_id": "ncap-standard-0.3-draft",
+  "release_tag": "v0.3-draft",
   "status": "discussion-draft",
   "license_files": {
-    "LicenseRef-NCAP-Permissive-0.2-draft": "LICENSE-NCAP-Permissive.md",
-    "LicenseRef-NCAP-File-0.2-draft": "LICENSE-NCAP-File.md",
-    "LicenseRef-NCAP-Component-0.2-draft": "LICENSE-NCAP-Component.md",
-    "LicenseRef-NCAP-Program-0.2-draft": "LICENSE-NCAP-Program.md",
-    "LicenseRef-NCAP-Network-0.2-draft": "LICENSE-NCAP-Network.md"
+    "LicenseRef-NCAP-Permissive-0.3-draft": "LICENSE-NCAP-Permissive.md",
+    "LicenseRef-NCAP-File-0.3-draft": "LICENSE-NCAP-File.md",
+    "LicenseRef-NCAP-Component-0.3-draft": "LICENSE-NCAP-Component.md",
+    "LicenseRef-NCAP-Program-0.3-draft": "LICENSE-NCAP-Program.md",
+    "LicenseRef-NCAP-Network-0.3-draft": "LICENSE-NCAP-Network.md"
   },
   "listed_operators": [
     {

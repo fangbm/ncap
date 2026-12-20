@@ -1,0 +1,35 @@
+name: NCAP consistency
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*-draft']
+  delete:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'delete' || (github.event.ref_type == 'tag' && endsWith(github.event.ref, '-draft'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Verify generated license texts
+        run: python3 tools/render_licenses.py --check
+      - name: Verify release tags against the append-only lock
+        env:
+          NCAP_BASELINE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            python3 tools/check_release_tags.py --lock-ref refs/remotes/origin/main
+          else
+            python3 tools/check_release_tags.py --baseline "$NCAP_BASELINE"
+          fi

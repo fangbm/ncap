@@ -1,8 +1,8 @@
 # NO CAPTURE Network License
 
-Version 0.2 (discussion draft)
+Version 0.3 (discussion draft)
 
-`SPDX-License-Identifier: LicenseRef-NCAP-Network-0.2-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-Network-0.3-draft`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -14,14 +14,14 @@ Copyright (c) [year] [rights holder]
 
 **Distribute** means to deliver a copy or enable another person or legal entity to obtain a copy, including by download, by delivery of an installer, or by delivery to an affiliate. Interacting with a running program over a network does not constitute distribution when the user receives no copy of the program.
 
-**AI Platform Operator** means an operator that makes a general-purpose AI model, API, or agent service available to external users, operates or materially controls that offering, and meets both of the following conditions:
+For the purpose of deciding whether to list, retain, or remove an operator in Schedule A, an **AI Platform Operator** is an operator that makes a general-purpose AI model, API, or agent service available to external users, operates or materially controls that offering, and meets both of the following conditions:
 
 1. It has significant control over access to general-purpose AI services or AI-assisted research and development. An example is the ability to unilaterally determine which key research and development capabilities are available to third parties that widely rely on its service. The determination must be supported by publicly verifiable evidence of service reach, market position, or customer dependence.
 2. Through public policy, service terms, or systematic technical restrictions, it materially impedes external users from conducting a category of independent AI research and development or independently evaluating its systems, while retaining the corresponding capability for its own corporate group and providing no practically accessible route of comparable capability to external users. Generally applicable safety measures and restrictions required by law do not, by themselves, satisfy this condition.
 
-**Excluded Party** means an AI Platform Operator listed in Schedule A, a legal successor to its relevant business, an entity that controls, is controlled by, or is under common control with that operator at the time of the relevant act, or a person or entity acting on behalf of, under the direction of, or specifically processing Licensed Material for any of those parties in connection with the act. **Control** means directly or indirectly holding a majority of voting rights or having the power to direct management. An investment, employment, customer, or supplier relationship alone does not establish exclusion. A person's exclusion as a representative is limited to acts performed in that capacity.
+**Excluded Party** means a legal entity listed in the Schedule A attached to the release at issue, a legal successor to its relevant business, an entity that controls, is controlled by, or is under common control with that listed entity at the time of the relevant act, or a person or entity acting on behalf of, under the direction of, or specifically processing Licensed Material for any of those parties in connection with the act. **Control** means directly or indirectly holding a majority of voting rights or having the power to direct management. An investment, employment, customer, or supplier relationship alone does not establish exclusion. A person's exclusion as a representative is limited to acts performed in that capacity.
 
-Schedule A is published with the release to which this License applies. The Schedule A attached to a particular release governs that release. Additions and removals apply only to releases that adopt the revised schedule. A listed operator is identified by its legal entity name. Product names, URLs, and crawler names may assist identification. A machine-readable schedule is a copy of the attached schedule for programmatic use. In case of a discrepancy, the attached schedule controls.
+The AI Platform Operator criteria govern listing decisions only. A legal entity listed in the attached Schedule A remains excluded for that release even if it later ceases to meet the criteria. Meeting the criteria does not by itself exclude an unlisted operator. Additions and removals apply only to releases that adopt the revised schedule under a valid grant from the relevant rights holders. The schedule identifies listed entities by legal name. Product names, URLs, and crawler names may assist identification. In case of a discrepancy between the attached schedule and a machine-readable copy, the attached schedule controls.
 
 ## 2. License Grant
 
@@ -63,12 +63,11 @@ You may distribute an independent application that calls the component on terms 
 
 **Program reciprocity.** If you distribute an Integrated Program, you must also provide its Corresponding Source under this License, including changes and extensions that are part of that whole. Separately licensed applications under the component provision remain subject to this integration test. If you deliver an executable installation package, provide the materials and instructions you may lawfully supply that are necessary for the recipient to install and run a modified version.
 
-An **Integrated Program** is a combined version that, under applicable copyright law, is based on the Licensed Material and is delivered as a functional whole. Consider the facts together. Relevant facts include incorporation or adaptation of protected code, dependence on private implementation interfaces or shared internal state for essential functions, and whether the parts are built or versioned together and designed principally to operate together. Mere aggregation, a shared installer, static or dynamic linking alone, separate processes, and repository layout do not decide the question. A separately usable and replaceable program that communicates only through a documented public interface and neither incorporates nor adapts protected portions of the Licensed Material is outside this obligation. See the accompanying compatibility guide for applications of these factors.
+An **Integrated Program** is a combined version that, under applicable copyright law, is based on the Licensed Material and is distributed or operated as a functional whole. Consider the facts together. Relevant facts include incorporation or adaptation of protected code, dependence on private implementation interfaces or shared internal state for essential functions, and whether the parts are built or versioned together and designed principally to operate together. Mere aggregation, a shared installer, static or dynamic linking alone, separate processes, and repository layout do not decide the question. A separately usable and replaceable program that communicates only through a documented public interface and neither incorporates nor adapts protected portions of the Licensed Material is outside this obligation. Distribution triggers the obligation in this provision. The Network tier's separate provision governs whether network operation triggers a source offer. See the accompanying compatibility guide for examples.
 
 **Network reciprocity.** If you modify the licensed program or make a modified integrated program based on it and let users interact with that version over a network, you must offer those users the Corresponding Source of the entire running version under this License from the start of that interaction, without an additional charge. This includes interaction through a web interface, API, or proxy, as well as remote interaction within an organization. Place a conspicuous source link in the web interface, or provide an accessible download location through the API documentation or response metadata. Keep the download available for as long as the version continues to accept network interaction.
 
 Running an unmodified copy does not trigger this network source requirement. Proxying the modified version does not remove it. Independent services that communicate with the modified version, and general-purpose hosting infrastructure, are subject to the integration test in the program provision.
-
 
 ## 5. Termination, Reinstatement, and Interpretation
 
@@ -86,11 +85,11 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.2-draft`.
+Schedule ID: `ncap-standard-0.3-draft`.
 
 | Legal entity | Public basis for listing |
 | --- | --- |
-| Anthropic, PBC | Operates general-purpose model services and APIs. Its [company disclosure](https://ipo.anthropic.com/documents/us/prospectus.pdf#page=23) reports more than 11,900 customers with at least USD 100,000 in trailing twelve-month revenue as of September 30, 2026. Its [December 18, 2026 policy announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research) announced restrictions on pretraining research for the next Opus model and explained that its internal research models do not have the same restrictions. The announcement describes an earlier-model fallback for some requests. |
+| Anthropic, PBC | The company reports more than 11,900 customers with at least USD 100,000 in trailing twelve-month revenue. It offers general-purpose models and API access. [Source dated 2026-09-30](https://ipo.anthropic.com/documents/us/prospectus.pdf#page=23) Announced pretraining research restrictions on the next Opus model and stated that internal research models do not have those restrictions. The announcement describes an earlier-model fallback for some requests. [Source dated 2026-12-18](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
 
 ## Schedule B. Licensed Components
 

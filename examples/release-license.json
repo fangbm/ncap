@@ -1,9 +1,9 @@
 {
   "project_release": "1.2.3",
   "source_ref": "refs/tags/v1.2.3",
-  "license_identifier": "LicenseRef-NCAP-Network-0.2-draft",
-  "ncap_template_tag": "v0.2-draft",
-  "schedule_id": "ncap-standard-0.2-draft",
+  "license_identifier": "LicenseRef-NCAP-Network-0.3-draft",
+  "ncap_template_tag": "v0.3-draft",
+  "schedule_id": "ncap-standard-0.3-draft",
   "license_url": "https://example.org/widget/releases/1.2.3/LICENSE",
   "schedule_url": "https://example.org/widget/releases/1.2.3/Schedule-A.json"
 }
