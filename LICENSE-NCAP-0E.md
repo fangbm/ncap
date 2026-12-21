@@ -2,11 +2,11 @@
 
 **Permissive License**
 
-Version 0.9 (discussion draft)
+Version 1.0 (release candidate 1)
 
 Exclusion mode: Extended.
 
-`SPDX-License-Identifier: LicenseRef-NCAP-0E-0.9-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-0E-1.0-rc.1`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -36,6 +36,8 @@ Model identity follows the implementation or weights actually used at the time o
 An acquired affiliate's existing models are covered during applicable control. Coverage based only on that relationship ends when control ends and does not change prior acts. A separate basis for coverage remains effective. Sections 3.6 and, in Extended licenses, 3.7 require knowledge of the processing and the facts that make the model or tool restricted. A recipient does not violate those sections merely because a routing or control change occurred without their knowledge and has no obligation to continuously monitor ownership or hidden routing.
 
 **Restricted AI Tool** means any existing or future AI agent, agent harness, AI SDK, AI execution framework, orchestration system, or other software primarily designed to organize, execute, or control AI processing workflows, developed or officially released as its own product by a developer or publisher covered by the provenance and control criteria in the Restricted AI Model definition. The Schedule A scope and time-of-act control limits apply equally to tools. Coverage does not depend on whether the developer receives, retains, accesses, or otherwise obtains the Licensed Material. A general-purpose library, ordinary infrastructure, or an independent implementation of a compatible interface does not become a Restricted AI Tool on that basis alone.
+
+A modified, forked, renamed, or repackaged tool that retains substantial portions of the restricted tool's AI workflow implementation remains covered. Removing telemetry, changing the model interface, or changing the publisher does not alter that result while those portions are retained. An independently implemented workflow remains outside this rule even if it implements the same interfaces or protocols.
 
 **Process** means to read, copy, ingest, index, transform, train on, evaluate, or otherwise operate on Licensed Material as input, context, or data in an AI workflow. Ordinary carriage of traffic and tools that do not actually participate in processing the material are outside this definition.
 
@@ -101,7 +103,7 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.9-draft`.
+Schedule ID: `ncap-standard-1.0-rc.1`.
 
 The legal entities and any express scope limits determine the listings' effect under Section 1. The evidence and review information document the listing decisions.
 
