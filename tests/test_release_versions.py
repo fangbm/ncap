@@ -11,7 +11,7 @@ from tools.release_versions import release_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = {
-    'v0.7-draft': ('discussion-draft', 'Version 0.7 (discussion draft)'),
+    'v0.8-draft': ('discussion-draft', 'Version 0.8 (discussion draft)'),
     'v1.0-rc.1': ('release-candidate', 'Version 1.0 (release candidate 1)'),
     'v1.0': ('release', 'Version 1.0'),
     'v1.0.1': ('release', 'Version 1.0.1'),
@@ -38,10 +38,10 @@ class ReleaseVersionsTest(unittest.TestCase):
     def set_edition(self, tag, status):
         schedule = json.loads((ROOT / 'Schedule-A.json').read_text(encoding='utf-8'))
         previous = schedule['release_tag'][1:]
-        for relative in ('Schedule-A.json', 'Schedule-C.json', 'examples/release-license.json'):
+        for relative in ('Schedule-A.json', 'examples/release-license.json'):
             value = (ROOT / relative).read_text(encoding='utf-8')
             value = value.replace(previous, tag[1:])
-            if relative in {'Schedule-A.json', 'Schedule-C.json'}:
+            if relative == 'Schedule-A.json':
                 updated = json.loads(value)
                 updated['status'] = status
                 value = json.dumps(updated)
@@ -54,11 +54,21 @@ class ReleaseVersionsTest(unittest.TestCase):
                 self.set_edition(tag, status)
                 built = self.tool('render_licenses.py')
                 self.assertEqual(built.returncode, 0, built.stderr)
-                licenses = list(self.repo.glob('LICENSE-NCAP-*.md'))
-                self.assertEqual(len(licenses), 10)
-                for text in (path.read_text(encoding='utf-8') for path in licenses):
+                names = {f'{level}{suffix}' for level in range(5) for suffix in ('', 'S')}
+                self.assertEqual({path.name for path in self.repo.glob('LICENSE-NCAP-*.md')},
+                                 {f'LICENSE-NCAP-{name}.md' for name in names})
+                for name in names:
+                    text = (self.repo / f'LICENSE-NCAP-{name}.md').read_text(encoding='utf-8')
+                    self.assertTrue(text.startswith(f'# NCAP-{name}\n'))
                     self.assertIn(f'\n{label}\n', text)
-                    self.assertIn(f'-{tag[1:]}`', text)
+                    self.assertIn(f'LicenseRef-NCAP-{name}-{tag[1:]}`', text)
+                    self.assertEqual('6. **Restricted AI Systems.**' in text, name.endswith('S'))
+                    obligations = text.split('## 4. Source Obligations', 1)[1].split('## 5.', 1)[0]
+                    for level, clause in enumerate(('File', 'Component', 'Program', 'Network'), start=1):
+                        self.assertEqual(f'**{clause} reciprocity.**' in obligations, int(name[0]) >= level)
+                    self.assertEqual('When you distribute a copy of the component' in obligations, int(name[0]) >= 2)
+                    self.assertEqual('Running an unmodified copy does not trigger' in obligations, int(name[0]) == 4)
+                    self.assertIn('with the copyright notices, the complete text of this License, and the applicable Schedule A', text)
                 check = self.tool('render_licenses.py', '--check', '--tag', tag)
                 self.assertEqual(check.returncode, 0, check.stderr)
         mismatch = self.tool('render_licenses.py', '--check', '--tag', 'v1.0')
@@ -94,11 +104,11 @@ class ReleaseVersionsTest(unittest.TestCase):
             with self.subTest(tag=tag), self.assertRaises(ValueError):
                 release_metadata(tag)
 
-    def test_invalid_schedule_c_stops_all_output(self):
-        self.set_edition('v0.7-draft', 'discussion-draft')
-        path = self.repo / 'Schedule-C.json'
+    def test_invalid_schedule_a_stops_all_output(self):
+        self.set_edition('v0.8-draft', 'discussion-draft')
+        path = self.repo / 'Schedule-A.json'
         schedule = json.loads(path.read_text(encoding='utf-8'))
-        del schedule['restricted_systems'][0]['scope_limits']
+        del schedule['listed_operators'][0]['scope_limits']
         path.write_text(json.dumps(schedule), encoding='utf-8')
         result = self.tool('render_licenses.py')
         self.assertNotEqual(result.returncode, 0)
@@ -119,13 +129,13 @@ class ReleaseVersionsTest(unittest.TestCase):
         self.git(*git_commit, 'Previous lock')
         baseline = self.git('rev-parse', 'HEAD')
 
-        self.set_edition('v0.7-draft', 'discussion-draft')
+        self.set_edition('v0.8-draft', 'discussion-draft')
         self.git('add', 'Schedule-A.json')
         self.git(*git_commit, 'Candidate version')
         candidate = self.git('rev-parse', 'HEAD')
-        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.7-draft': candidate}), encoding='utf-8')
+        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.8-draft': candidate}), encoding='utf-8')
         strict = self.tool('check_release_tags.py', '--local', '--baseline', baseline)
-        self.assertIn('v0.7-draft is missing', strict.stderr)
+        self.assertIn('v0.8-draft is missing', strict.stderr)
         pending = self.tool('check_release_tags.py', '--local', '--baseline', baseline, '--allow-pending-release')
         self.assertEqual(pending.returncode, 0, pending.stderr)
         before = self.git('rev-parse', 'HEAD')

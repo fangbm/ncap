@@ -1,33 +1,29 @@
 # NO CAPTURE Software Licenses
 
-Version 0.7 is a discussion draft for general-purpose code repositories. Choose one of five source-sharing tiers and one of two exclusion modes. **Entity-only** applies Schedule A and the prohibition on knowing pass-through. **Entity + System** also applies Schedule C to knowing processing with specifically identified AI systems. Each combination has its own `LicenseRef-` identifier.
+**Five levels. Two modes. One principle.**
 
-| Tier | Entity-only | Entity + System | Source obligation | Structural reference |
-| --- | --- | --- | --- | --- |
-| Permissive | [Permissive](LICENSE-NCAP-Permissive.md) | [Permissive-System](LICENSE-NCAP-Permissive-System.md) | Allows closed-source distribution. Preserve the license, notices, and applicable schedules. | [MIT](https://opensource.org/license/mit) |
-| File | [File](LICENSE-NCAP-File.md) | [File-System](LICENSE-NCAP-File-System.md) | Share covered files when distributing them or their binaries. | [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) |
-| Component | [Component](LICENSE-NCAP-Component.md) | [Component-System](LICENSE-NCAP-Component-System.md) | Share distributed modifications of the component. Shipping it in a combined application requires allowing replacement. | [LGPLv3](https://opensource.org/license/lgpl-3-0) |
-| Program | [Program](LICENSE-NCAP-Program.md) | [Program-System](LICENSE-NCAP-Program-System.md) | Share the corresponding source when distributing an integrated program. | [GPLv3](https://opensource.org/license/gpl-3-0) |
-| Network | [Network](LICENSE-NCAP-Network.md) | [Network-System](LICENSE-NCAP-Network-System.md) | Also offer eligible remote users the source of the modified version they interact with. | [AGPLv3](https://opensource.org/license/agpl-3.0) |
+Choose how much source sharing you require, and whether restricted AI systems may process your code.
 
-## Who the exclusion covers
+Version 0.8 is a discussion draft for general-purpose repositories.
 
-[MITNC](https://github.com/the-shop/mitnc/blob/main/LICENSE) is the reference for withholding a license from a specified operator, prohibiting knowing pass-through, and permitting public distribution. Each NCAP draft includes those mechanisms in a shared clause. An AI platform operator qualifies for listing when it has significant control over access to AI services or AI-assisted research and materially restricts a category of independent external research or evaluation while retaining comparable capabilities for its corporate group.
+| If you want to… | Choose | With AI system restrictions | Structural reference |
+| --- | --- | --- | --- |
+| Allow closed-source commercial distribution | [NCAP-0](LICENSE-NCAP-0.md) · Permissive | [NCAP-0S](LICENSE-NCAP-0S.md) | [MIT](https://opensource.org/license/mit) |
+| Require source for distributed covered files | [NCAP-1](LICENSE-NCAP-1.md) · File | [NCAP-1S](LICENSE-NCAP-1S.md) | [MPL](https://www.mozilla.org/en-US/MPL/2.0/) |
+| Require component source and allow recipients to replace the component | [NCAP-2](LICENSE-NCAP-2.md) · Component | [NCAP-2S](LICENSE-NCAP-2S.md) | [LGPL](https://opensource.org/license/lgpl-3-0) |
+| Require source for distributed integrated programs | [NCAP-3](LICENSE-NCAP-3.md) · Program | [NCAP-3S](LICENSE-NCAP-3S.md) | [GPL](https://opensource.org/license/gpl-3-0) |
+| Also offer source to eligible network users of modified versions | [NCAP-4](LICENSE-NCAP-4.md) · Network | [NCAP-4S](LICENSE-NCAP-4S.md) | [AGPL](https://opensource.org/license/agpl-3.0) |
 
-Schedule A lists the legal entities excluded for that release. The rule also covers controlled affiliates and people acting on their behalf in connection with the relevant conduct. The standard schedule lists Anthropic, PBC based on its published scale and announced research policy. Revisions apply only to releases that adopt them. Merely meeting the stated criteria does not automatically amend an existing schedule. See the [structured schedule](Schedule-A.json) and [listing and appeals process](GOVERNANCE.md).
+## What the S changes
 
-[Schedule C](Schedule-C.json) applies only in the Entity + System mode. The draft lists Anthropic's entire officially released Claude model family, Claude Code, Claude Agent SDK, and the first-party Messages API, each limited to official releases through December 20, 2026. A provider alias is evaluated against the actual version it resolves to at the time of the act. The declared publication date caps every cutoff. Exact versions and expressly selected all-versions listings are also supported. Unlisted derivatives and independent protocol implementations are outside the standard listing. Sections 3.5 and 3.6 address knowledge, participation and other lawful grants.
+Every license excludes the entities identified by the attached [Schedule A](Schedule-A.json) within the scope of their entries and prohibits knowing pass-through. Add **S** to also prohibit knowingly processing the licensed material with current or future AI systems developed or officially released by those entities or their covered controlled affiliates. A rename, provider change or routine weight conversion does not itself remove coverage. Independent implementations, unknowing routes, and separately lawful acts are addressed in the license.
 
-A maintainer can publish a repository or package without screening every downloader. The public listing gives an excluded operator no rights under NCAP. A maintainer or other recipient must not knowingly send licensed code to an excluded operator for processing.
+The number is a source-sharing level. The version identifies the edition. For example, `LicenseRef-NCAP-4S-0.8-draft` selects level 4, S mode, and the v0.8 draft.
 
-## Using the drafts
+## Adoption
 
-Choose one complete text after reviewing it for your project. Identify the copyright holders, place the text in `LICENSE`, and ship the attached Schedule A and, for Entity + System, Schedule C with each release. Use Schedule B to identify components as appropriate. The [publishing guide](TDM.md) covers GitHub, release metadata, and optional text and data mining signals. Consult the [compatibility guide](COMPATIBILITY.md) before integrating third-party code and the [contribution guide](CONTRIBUTING.md) before changing terms for contributed code.
+Choose one complete license, identify the rights holders, and ship it with its attached Schedule A. Use Schedule B where component boundaries need to be recorded. Keep third-party notices and confirm authority before changing terms for contributed code. [Publishing guide](TDM.md) · [Compatibility](COMPATIBILITY.md) · [Contributions](CONTRIBUTING.md) · [Schedule A governance](GOVERNANCE.md)
 
-These are source-available license drafts. Their party-based exclusions do not meet [Section 5 of the Open Source Definition](https://opensource.org/osd#5-no-discrimination-against-persons-or-groups). An earlier valid license and any applicable statutory exceptions continue to operate under their own terms. These drafts have not received jurisdiction-specific legal review.
+NCAP is source-available. Its entity restrictions fall outside the [OSI Open Source Definition](https://opensource.org/osd). The licenses in the table are structural references. Compatibility depends on the actual grants and combination. The [template text is available under CC0](TEMPLATE-LICENSE.md). Formal adoption should follow review under the applicable law.
 
-The [license texts themselves are available under CC0](TEMPLATE-LICENSE.md).
-
-The ten texts are generated from the [shared template](templates/LICENSE.md), [tier clauses](templates/reciprocity/), and schema-validated schedules. The [contribution guide](CONTRIBUTING.md) describes generation and release checks. The [review scenarios](tests/license-scenarios/) record intended outcomes for specific assumptions.
-
-The next release-candidate phase would freeze the core terms for public comment. A formal v1.0 release would follow professional legal review.
+The ten texts are generated from shared templates and schema-validated Schedule A data. The [review scenarios](tests/license-scenarios/) record intended outcomes for their stated assumptions. Version 0.9 is planned for wording and consistency review, followed by a release candidate and professional legal review before v1.0.

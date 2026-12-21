@@ -57,7 +57,7 @@ jobs:
         run: |
           changed=false
           if git diff --quiet "$NCAP_BASELINE" HEAD -- .github/ templates/ schemas/ tools/ requirements.txt \
-            'LICENSE-NCAP-*.md' Schedule-A.json Schedule-C.json CLA-TEMPLATE.md tests/; then
+            'LICENSE-NCAP-*.md' Schedule-A.json CLA-TEMPLATE.md tests/; then
             changed=false
           else
             result=$?

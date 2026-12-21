@@ -6,24 +6,28 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "tier", "mode", "scenario", "facts", "expected", "references"],
+    "required": ["id", "level", "suffix", "scenario", "facts", "expected", "references"],
     "properties": {
       "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*-[0-9]{3}$" },
-      "tier": { "enum": ["Permissive", "File", "Component", "Program", "Network"] },
-      "mode": { "enum": ["entity-only", "entity-and-system"] },
+      "level": { "type": "integer", "minimum": 0, "maximum": 4 },
+      "suffix": { "enum": ["", "S"] },
       "scenario": { "type": "string", "pattern": "\\S" },
       "facts": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["relies_on_ncap", "entity_exclusion_applies", "system_listed", "system_processes_material", "system_known", "distributes_component", "network_modified_interaction"],
+        "required": ["relies_on_ncap", "entity_exclusion_applies", "system_origin", "system_processes_material", "system_known", "distributes_component", "network_interaction", "network_version_modified"],
         "properties": {
           "relies_on_ncap": { "type": "boolean" },
           "entity_exclusion_applies": { "type": "boolean" },
-          "system_listed": { "type": "boolean" },
+          "system_origin": { "enum": ["none", "independent", "listed-entity", "controlled-affiliate", "routine-conversion"] },
+          "within_schedule_scope": { "type": "boolean" },
           "system_processes_material": { "type": "boolean" },
           "system_known": { "type": "boolean" },
           "distributes_component": { "type": "boolean" },
-          "network_modified_interaction": { "type": "boolean" },
+          "network_interaction": { "type": "boolean" },
+          "network_version_modified": { "type": "boolean" },
+          "distributes_licensed_copy": { "type": "boolean" },
+          "distributes_modified_component": { "type": "boolean" },
           "distributes_covered_files": { "type": "boolean" },
           "distributes_integrated_program": { "type": "boolean" },
           "control_phase": { "enum": ["before-acquisition", "excluded-control", "independent-again"] },
@@ -31,11 +35,13 @@
           "patent_assertion": { "enum": ["affirmative-claim", "defense-only"] },
           "combination": {
             "type": "object", "additionalProperties": false,
-            "required": ["same_edition", "equivalent_entities", "equivalent_systems", "authority_for_other_parts"],
+            "required": ["from_level", "to_level", "same_version", "same_mode", "equivalent_schedule_a", "authority_for_other_parts"],
             "properties": {
-              "same_edition": { "type": "boolean" },
-              "equivalent_entities": { "type": "boolean" },
-              "equivalent_systems": { "type": "boolean" },
+              "from_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "to_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "same_version": { "type": "boolean" },
+              "same_mode": { "type": "boolean" },
+              "equivalent_schedule_a": { "type": "boolean" },
               "authority_for_other_parts": { "type": "boolean" }
             }
           },
@@ -49,8 +55,6 @@
               "days_since_cure": { "type": "integer", "minimum": 0 }
             }
           },
-          "system_id": { "type": "string", "pattern": "\\S" },
-          "hypothetical_listing": { "const": true },
           "deployment": { "enum": ["hosted", "third-party", "local", "offline"] }
         }
       },
@@ -67,7 +71,11 @@
           "license_state": { "enum": ["active", "suspended", "terminated"] },
           "patent_grant_in_force": { "type": "boolean" },
           "copyright_grant_in_force": { "type": "boolean" },
-          "reinstatement": { "enum": ["provisional", "permanent"] }
+          "reinstatement": { "enum": ["provisional", "permanent"] },
+          "notices_required": {
+            "type": "array", "uniqueItems": true,
+            "items": { "enum": ["copyright", "license", "schedule-a"] }
+          }
         }
       },
       "references": {

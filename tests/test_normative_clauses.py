@@ -19,6 +19,10 @@ class NormativeClausesTest(unittest.TestCase):
             ('pass-through', 'must not knowingly distribute', 'may knowingly distribute'),
             ('entity-exclusion', 'grants no permission', 'grants permission'),
             ('network-source', 'applies only to users eligible', 'applies even to users ineligible'),
+            ('network-unmodified', 'does not trigger this network source requirement', 'triggers this network source requirement'),
+            ('notices', 'the copyright notices, the complete text of this License', 'the binary and any optional notices'),
+            ('component-relinking', 'You must provide', 'You need not provide'),
+            ('tier-combination', 'both have the same exclusion mode', 'the exclusion modes may differ'),
         ):
             with self.subTest(clause=clause):
                 self.assertIn(original, self.clauses[clause])
