@@ -20,7 +20,7 @@
           "relies_on_ncap": { "type": "boolean" },
           "entity_exclusion_applies": { "type": "boolean" },
           "model_origin": { "enum": ["none", "independent", "listed-entity", "legal-successor", "controlled-affiliate", "successor-controlled-affiliate", "substantial-weights", "parent", "common-control"] },
-          "tool_origin": { "enum": ["none", "independent", "listed-entity", "legal-successor", "controlled-affiliate", "successor-controlled-affiliate", "parent", "common-control"] },
+          "tool_origin": { "enum": ["none", "independent", "listed-entity", "legal-successor", "controlled-affiliate", "successor-controlled-affiliate", "substantial-workflow", "parent", "common-control"] },
           "within_schedule_scope": { "type": "boolean" },
           "model_processes_material": { "type": "boolean" },
           "model_known": { "type": "boolean" },

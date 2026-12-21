@@ -21,6 +21,7 @@ class NormativeClausesTest(unittest.TestCase):
         for name, clause, original, replacement in (
             ('templates/LICENSE.md', 'model-processing', 'must not knowingly use', 'may knowingly use'),
             ('templates/tool-restriction.md', 'tool-processing', 'must not knowingly use', 'may knowingly use'),
+            ('templates/tool-definition.md', 'tool-derivatives', 'remains covered', 'is exempt'),
             ('templates/LICENSE.md', 'pass-through', 'must not knowingly distribute', 'may knowingly distribute'),
             ('templates/LICENSE.md', 'entity-exclusion', 'grants no permission', 'grants permission'),
             ('templates/LICENSE.md', 'notices', 'the copyright notices, the complete text of this License', 'optional notices'),

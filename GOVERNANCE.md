@@ -21,7 +21,7 @@ Review every active listing at least every six months and sooner when reliable e
 
 ## Draft review record · Anthropic, PBC
 
-`ncap-standard-0.9-draft` carries forward the provisional listing and evidence from v0.4. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
+`ncap-standard-1.0-rc.1` carries forward the provisional listing and evidence from v0.4. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
 
 | Question | Evidence and assessment |
 | --- | --- |

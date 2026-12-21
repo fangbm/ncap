@@ -37,7 +37,7 @@ class LicenseScenariosTest(unittest.TestCase):
                     in_scope = facts.get('within_schedule_scope', True)
                     model_block = (in_scope and facts['model_origin'] in RESTRICTED_ORIGINS | {'substantial-weights'}
                                    and facts['model_processes_material'] and facts['model_known'])
-                    tool_block = (in_scope and suffix == 'E' and facts['tool_origin'] in RESTRICTED_ORIGINS
+                    tool_block = (in_scope and suffix == 'E' and facts['tool_origin'] in RESTRICTED_ORIGINS | {'substantial-workflow'}
                                   and facts['tool_processes_material'] and facts['tool_known'])
                     if facts.get('prior_independent_grant'):
                         self.assertFalse(facts['relies_on_ncap'])

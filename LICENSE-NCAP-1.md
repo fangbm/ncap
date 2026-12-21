@@ -2,11 +2,11 @@
 
 **File License**
 
-Version 0.9 (discussion draft)
+Version 1.0 (release candidate 1)
 
 Exclusion mode: Standard.
 
-`SPDX-License-Identifier: LicenseRef-NCAP-1-0.9-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-1-1.0-rc.1`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -102,7 +102,7 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.9-draft`.
+Schedule ID: `ncap-standard-1.0-rc.1`.
 
 The legal entities and any express scope limits determine the listings' effect under Section 1. The evidence and review information document the listing decisions.
 

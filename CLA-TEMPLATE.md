@@ -26,7 +26,7 @@ Select exactly one option. If no option is selected, option A applies. If more t
 - [ ] **B. Future Schedule A updates.** The project recipient may publish the contribution under the same substantive NCAP license text, level, and mode with a revised Schedule A and corresponding identifier, pursuant to the documented listing and review process.
 - [ ] **C. Future license editions and Schedule A updates.** The project recipient may publish the contribution under later NCAP editions and revised Schedule A entries, provided the level and mode stay the same. Make the exact new terms available with the release.
 
-Any authorized future grant applies to releases under those terms. Prior grants remain in effect on their own terms. Upgrading v0.8 Standard material to v0.9 Standard expands the substantive scope to model processing. An unchanged number and suffix alone do not establish that an earlier contributor agreement authorizes the expansion. Review the actual grants and obtain express permission where required. Nothing here authorizes relicensing contributions that are not identified in this agreement.
+Any authorized future grant applies to releases under those terms. Prior grants remain in effect on their own terms. Upgrading v0.8 Standard material to v0.9 Standard or 1.0 RC 1 Standard expands the substantive scope to model processing. An unchanged number and suffix alone do not establish that an earlier contributor agreement authorizes the expansion. Review the actual grants and obtain express permission where required. Nothing here authorizes relicensing contributions that are not identified in this agreement.
 
 ## 3. Patent grant for accepted contributions
 

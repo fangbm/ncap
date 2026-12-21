@@ -107,7 +107,7 @@ class ReleaseVersionsTest(unittest.TestCase):
                 release_metadata(tag)
 
     def test_invalid_schedule_a_stops_all_output(self):
-        self.set_edition('v0.9-draft', 'discussion-draft')
+        self.set_edition('v1.0-rc.1', 'release-candidate')
         path = self.repo / 'Schedule-A.json'
         schedule = json.loads(path.read_text(encoding='utf-8'))
         del schedule['listed_operators'][0]['scope_limits']
@@ -131,13 +131,13 @@ class ReleaseVersionsTest(unittest.TestCase):
         self.git(*git_commit, 'Previous lock')
         baseline = self.git('rev-parse', 'HEAD')
 
-        self.set_edition('v0.9-draft', 'discussion-draft')
+        self.set_edition('v1.0-rc.1', 'release-candidate')
         self.git('add', 'Schedule-A.json')
         self.git(*git_commit, 'Candidate version')
         candidate = self.git('rev-parse', 'HEAD')
-        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.9-draft': candidate}), encoding='utf-8')
+        lock.write_text(json.dumps({'v0.6-draft': previous, 'v1.0-rc.1': candidate}), encoding='utf-8')
         strict = self.tool('check_release_tags.py', '--local', '--baseline', baseline)
-        self.assertIn('v0.9-draft is missing', strict.stderr)
+        self.assertIn('v1.0-rc.1 is missing', strict.stderr)
         pending = self.tool('check_release_tags.py', '--local', '--baseline', baseline, '--allow-pending-release')
         self.assertEqual(pending.returncode, 0, pending.stderr)
         before = self.git('rev-parse', 'HEAD')
