@@ -11,7 +11,7 @@ from tools.release_versions import release_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = {
-    'v0.8-draft': ('discussion-draft', 'Version 0.8 (discussion draft)'),
+    'v0.9-draft': ('discussion-draft', 'Version 0.9 (discussion draft)'),
     'v1.0-rc.1': ('release-candidate', 'Version 1.0 (release candidate 1)'),
     'v1.0': ('release', 'Version 1.0'),
     'v1.0.1': ('release', 'Version 1.0.1'),
@@ -54,7 +54,7 @@ class ReleaseVersionsTest(unittest.TestCase):
                 self.set_edition(tag, status)
                 built = self.tool('render_licenses.py')
                 self.assertEqual(built.returncode, 0, built.stderr)
-                names = {f'{level}{suffix}' for level in range(5) for suffix in ('', 'S')}
+                names = {f'{level}{suffix}' for level in range(5) for suffix in ('', 'E')}
                 self.assertEqual({path.name for path in self.repo.glob('LICENSE-NCAP-*.md')},
                                  {f'LICENSE-NCAP-{name}.md' for name in names})
                 for name in names:
@@ -62,7 +62,9 @@ class ReleaseVersionsTest(unittest.TestCase):
                     self.assertTrue(text.startswith(f'# NCAP-{name}\n'))
                     self.assertIn(f'\n{label}\n', text)
                     self.assertIn(f'LicenseRef-NCAP-{name}-{tag[1:]}`', text)
-                    self.assertEqual('6. **Restricted AI Systems.**' in text, name.endswith('S'))
+                    self.assertIn('6. **Restricted AI Models.**', text)
+                    self.assertEqual('7. **Restricted AI Tools.**' in text, name.endswith('E'))
+                    self.assertEqual('**Restricted AI Tool** means' in text, name.endswith('E'))
                     obligations = text.split('## 4. Source Obligations', 1)[1].split('## 5.', 1)[0]
                     for level, clause in enumerate(('File', 'Component', 'Program', 'Network'), start=1):
                         self.assertEqual(f'**{clause} reciprocity.**' in obligations, int(name[0]) >= level)
@@ -105,7 +107,7 @@ class ReleaseVersionsTest(unittest.TestCase):
                 release_metadata(tag)
 
     def test_invalid_schedule_a_stops_all_output(self):
-        self.set_edition('v0.8-draft', 'discussion-draft')
+        self.set_edition('v0.9-draft', 'discussion-draft')
         path = self.repo / 'Schedule-A.json'
         schedule = json.loads(path.read_text(encoding='utf-8'))
         del schedule['listed_operators'][0]['scope_limits']
@@ -129,13 +131,13 @@ class ReleaseVersionsTest(unittest.TestCase):
         self.git(*git_commit, 'Previous lock')
         baseline = self.git('rev-parse', 'HEAD')
 
-        self.set_edition('v0.8-draft', 'discussion-draft')
+        self.set_edition('v0.9-draft', 'discussion-draft')
         self.git('add', 'Schedule-A.json')
         self.git(*git_commit, 'Candidate version')
         candidate = self.git('rev-parse', 'HEAD')
-        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.8-draft': candidate}), encoding='utf-8')
+        lock.write_text(json.dumps({'v0.6-draft': previous, 'v0.9-draft': candidate}), encoding='utf-8')
         strict = self.tool('check_release_tags.py', '--local', '--baseline', baseline)
-        self.assertIn('v0.8-draft is missing', strict.stderr)
+        self.assertIn('v0.9-draft is missing', strict.stderr)
         pending = self.tool('check_release_tags.py', '--local', '--baseline', baseline, '--allow-pending-release')
         self.assertEqual(pending.returncode, 0, pending.stderr)
         before = self.git('rev-parse', 'HEAD')

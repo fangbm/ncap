@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / 'templates'
 RECIPROCITY = ('file', 'component', 'program', 'network')
 TIERS = ('Permissive', 'File', 'Component', 'Program', 'Network')
-MODES = {'': 'Entity-only', 'S': 'Entity + System'}
+MODES = {'': 'Standard', 'E': 'Extended'}
 
 
 def table_cell(value):
@@ -62,8 +62,8 @@ def render(expected_tag=None):
 
     template = (TEMPLATES / 'LICENSE.md').read_text(encoding='utf-8')
     rows = schedule_rows(schedule)
-    system_definitions = (TEMPLATES / 'system-definitions.md').read_text(encoding='utf-8').strip() + '\n\n'
-    system_restriction = (TEMPLATES / 'system-restriction.md').read_text(encoding='utf-8').strip() + '\n'
+    tool_definition = (TEMPLATES / 'tool-definition.md').read_text(encoding='utf-8').strip() + '\n\n'
+    tool_restriction = (TEMPLATES / 'tool-restriction.md').read_text(encoding='utf-8').strip() + '\n'
     for level, tier in enumerate(TIERS):
         clauses = ('source', *RECIPROCITY[:level]) if level else ('permissive',)
         obligations = '\n\n'.join(
@@ -81,13 +81,8 @@ def render(expected_tag=None):
                 'source_obligations': obligations,
                 'schedule_id': schedule['schedule_id'],
                 'schedule_rows': rows,
-                'system_definitions': system_definitions if suffix else '',
-                'system_restriction': system_restriction if suffix else '',
-                'system_grant_note': ' The processing condition in Section 3.6 also applies to eligible recipients.' if suffix else '',
-                'system_cure_note': (' For prohibited Processing under Section 3.6, stop the affected job or route and '
-                                     'correct its configuration, including fallbacks where relevant. Remove improperly '
-                                     'supplied copies under your control and request their removal by processors acting '
-                                     'on your instructions where practicable.') if suffix else '',
+                'tool_definition': tool_definition if suffix else '',
+                'tool_restriction': tool_restriction if suffix else '',
             }
             text = re.sub(r'\{\{([a-z_]+)\}\}', lambda match: values[match[1]], template)
             yield ROOT / files[identifier], text

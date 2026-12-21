@@ -2,11 +2,11 @@
 
 **File License**
 
-Version 0.8 (discussion draft)
+Version 0.9 (discussion draft)
 
-Exclusion mode: Entity-only.
+Exclusion mode: Standard.
 
-`SPDX-License-Identifier: LicenseRef-NCAP-1-0.8-draft`
+`SPDX-License-Identifier: LicenseRef-NCAP-1-0.9-draft`
 
 Template text: CC0-1.0. This notice applies to the license text only. Materials to which this License is applied are governed by the terms below.
 
@@ -25,13 +25,21 @@ For the purpose of deciding whether to list, retain, or remove an operator in Sc
 1. It has significant control over access to general-purpose AI services or AI-assisted research and development. An example is the ability to unilaterally determine which key research and development capabilities are available to third parties that widely rely on its service. The determination must be supported by publicly verifiable evidence of service reach, market position, or customer dependence.
 2. Through public policy, service terms, or systematic technical restrictions, it materially impedes external users from conducting a category of independent AI research and development or independently evaluating its systems, while retaining the corresponding capability for its own corporate group and providing no practically accessible route of comparable capability to external users. Generally applicable safety measures and restrictions required by law do not, by themselves, satisfy this condition.
 
-**Excluded Party**, with respect to a particular act and subject to any express scope limitations applicable to the listed entity in Schedule A, means a legal entity listed in the Schedule A attached to the release at issue, a legal successor to its relevant business, an entity that controls, is controlled by, or is under common control with that listed entity at the time of the act, or a person or entity acting on behalf of, under the direction of, or specifically processing Licensed Material for any of those parties in connection with the act. Every successor, affiliated entity and representative covered by a listing is subject to the same scope limits as that listing. A party covered by another listing is assessed independently under that other listing. **Control** means directly or indirectly holding a majority of voting rights or having the power to direct management. An investment, employment, customer, or supplier relationship alone does not establish exclusion. A person's exclusion as a representative is limited to acts performed in that capacity.
+**Excluded Party**, with respect to a particular act and subject to any express scope limitations applicable to the listed entity in Schedule A, means a legal entity listed in the Schedule A attached to the release at issue, a legal successor to its relevant business, an entity that controls, is controlled by, or is under common control with the listed entity at the time of the act, an entity controlled by that successor at the time of the act in connection with the relevant business, or a person or entity acting on behalf of, under the direction of, or specifically processing Licensed Material for any of those parties in connection with the act. Every successor, affiliated entity and representative covered by a listing is subject to the same scope limits as that listing. A party covered by another listing is assessed independently under that other listing. **Control** means directly or indirectly holding a majority of voting rights or having the power to direct management. An investment, employment, customer, or supplier relationship alone does not establish exclusion. A person's exclusion as a representative is limited to acts performed in that capacity.
 
 The AI Platform Operator criteria govern listing decisions only. A legal entity listed in the attached Schedule A remains excluded within that listing's scope for that release even if it later ceases to meet the criteria. Meeting the criteria does not by itself exclude an unlisted operator. Additions and removals apply only to releases that adopt the revised schedule under a valid grant from the relevant rights holders. The schedule identifies listed entities by legal name. Product names, URLs, and crawler names may assist identification. In case of a discrepancy between an attached schedule and its machine-readable copy, the attached schedule controls.
 
+**Restricted AI Model** means any existing or future AI model or model family developed or officially released as its own model by an entity listed in Schedule A, a legal successor to its relevant AI business acting in that capacity, or an affiliate controlled by either at the time of the relevant act. A successor's controlled affiliate is covered only in connection with that business. Coverage is subject to the applicable scope limitations of that listing. A parent, commonly controlled entity, investor, representative, host, or distributor does not qualify as a covered developer or publisher solely by virtue of that relationship.
+
+Model identity follows the implementation or weights actually used at the time of the act, regardless of name, brand, architecture, version, release date, distribution, provider, or deployment. This includes official derivatives, such as official fine-tunes, distilled editions, quantizations, and pruned editions. A derivative that retains a substantial portion of the restricted model's weights remains covered, including through fine-tuning, merging, continued pretraining, quantization, pruning, or format conversion. Running an adapter or LoRA on a restricted base model is use of that base model. Independently trained models that do not copy the restricted weights, including models trained only on outputs, are not covered on that basis alone. An independent compatible API or protocol, general-purpose library, ordinary infrastructure, or similarity in function or architecture does not establish coverage by itself.
+
+An acquired affiliate's existing models are covered during applicable control. Coverage based only on that relationship ends when control ends and does not change prior acts. A separate basis for coverage remains effective. Sections 3.6 and, in Extended licenses, 3.7 require knowledge of the processing and the facts that make the model or tool restricted. A recipient does not violate those sections merely because a routing or control change occurred without their knowledge and has no obligation to continuously monitor ownership or hidden routing.
+
+**Process** means to read, copy, ingest, index, transform, train on, evaluate, or otherwise operate on Licensed Material as input, context, or data in an AI workflow. Ordinary carriage of traffic and tools that do not actually participate in processing the material are outside this definition.
+
 ## 2. License Grant
 
-For the duration of the licensed rights, the rights holder grants recipients a worldwide, royalty-free, nonexclusive license to use, run, reproduce, modify, combine, publish, distribute, and sell the Licensed Material, subject to this License. The grant excludes a recipient only for acts as to which it is an Excluded Party.
+For the duration of the licensed rights, the rights holder grants recipients a worldwide, royalty-free, nonexclusive license to use, run, reproduce, modify, combine, publish, distribute, and sell the Licensed Material, subject to this License. The grant excludes a recipient only for acts as to which it is an Excluded Party. The applicable AI processing conditions of Section 3 also apply to eligible recipients.
 
 Each eligible downstream recipient receives an offer of this License directly from the relevant rights holder. A distributor may set separate terms for its independent material and services. The Licensed Material remains subject to this License.
 
@@ -55,7 +63,7 @@ When the same recipient ceases to be excluded for the relevant acts, its suspend
 
 ### 2.5 Combining NCAP Tiers
 
-You may include Licensed Material in an Integrated Program and license the combined whole under a higher NCAP number only when all of the following are true: both licenses have the same NCAP version, both have the same exclusion mode, their attached Schedule A exclusions have substantively the same legal effect, and you have the necessary rights to use and distribute the other parts on those terms. Compare the listed entities, the covered acts, and any express scope limits. Differences confined to identifiers, evidence, citations, review dates, or explanatory records do not affect this comparison. An operative date or condition that limits a listing still matters. The ascending paths are NCAP-0 → NCAP-1 → NCAP-2 → NCAP-3 → NCAP-4 and NCAP-0S → NCAP-1S → NCAP-2S → NCAP-3S → NCAP-4S. A number identifies the source-sharing level and is independent of the license version.
+You may include Licensed Material in an Integrated Program and license the combined whole under a higher NCAP number only when all of the following are true: both licenses have the same NCAP version, both have the same exclusion mode, their attached Schedule A exclusions have substantively the same legal effect, and you have the necessary rights to use and distribute the other parts on those terms. Compare the listed entities, the covered acts, and any express scope limits. Differences confined to identifiers, evidence, citations, review dates, or explanatory records do not affect this comparison. An operative date or condition that limits a listing still matters. The ascending paths are NCAP-0 → NCAP-1 → NCAP-2 → NCAP-3 → NCAP-4 and NCAP-0E → NCAP-1E → NCAP-2E → NCAP-3E → NCAP-4E. A number identifies the source-sharing level and is independent of the license version.
 
 Preserve each upstream copyright notice, license text, and original attached Schedule A. Identify the license of the integrated whole and preserve each upstream part's original license. The selected higher level governs the integrated whole without changing rights that a recipient exercises under a separate original upstream grant. This section does not authorize conversion between modes, cross-version relicensing, or an expanded Schedule A for any upstream material.
 
@@ -66,6 +74,7 @@ Preserve each upstream copyright notice, license text, and original attached Sch
 3. **Public availability.** Making a copy available to the general public through a repository, mirror, package registry, or website does not by itself constitute pass-through. The same is true of publishing or displaying a general-public source download link, including as part of a network service. This License does not require verifying downloaders' identities or actively tracking all downstream recipients. Public availability confers no license on an Excluded Party. Ordinary use of an independently operated service, without obtaining the Licensed Material or rights to dispose of it, does not by itself constitute pass-through. This paragraph does not excuse targeted delivery of the material or operation on behalf of an Excluded Party.
 4. **Preservation of notices.** A distributor must accompany copies, including versions containing substantial protected portions of the Licensed Material, with the copyright notices, the complete text of this License, and the applicable Schedule A. For binary distributions, these may be provided in a license file or legal notice delivered with the distribution. A distributor must not impose terms on the Licensed Material that prevent a recipient from exercising the rights granted under this License.
 5. **Statutory exceptions and independent grants.** This License governs acts performed in reliance on its grants. It imposes no condition on an act that may lawfully be performed without those grants, including under an applicable fair use, fair dealing, or text and data mining exception, or under independent authorization covering the act. Access, use of a tool, or publication of a notice alone does not create a separate contract. Training or evaluation does not by itself bring model weights, outputs, or evaluation results within this License. Protected portions of the Licensed Material reproduced in those artifacts remain subject to the rights and exceptions that apply to those portions.
+6. **Restricted AI Models.** A recipient acting in reliance on this License must not knowingly use, direct, or authorize a Restricted AI Model to Process Licensed Material. The condition applies even if a third party provides the model or it runs locally or offline. Replacing the agent, host, or framework does not remove the condition if the model still processes that material. Installation, possession, and use on unrelated material do not trigger this condition. After learning that a Restricted AI Model is processing the material, the recipient must stop knowingly continuing that processing. Section 3.5 continues to apply.
 
 ## 4. Source Obligations
 
@@ -83,6 +92,8 @@ If you are eligible for the grant and stop the violation and take reasonable cor
 
 Corrective steps may include restoring notices or offering the required source for affected releases, or stopping prohibited supply and directing any party acting under your instructions to cease the unauthorized activity and return or remove improperly supplied copies where practicable. A notice should identify the material and release, the relevant provision, and the conduct to be corrected. Cure does not remove liability for past acts. Reinstatement cannot grant rights for acts for which the recipient is excluded or restore patent rights terminated under Section 2.3.
 
+For prohibited Processing under Section 3.6 or, in Extended licenses, Section 3.7, stop the affected job or route and correct its configuration, including fallbacks where relevant. Remove improperly supplied copies under your control and request their removal by processors acting on your instructions where practicable.
+
 If a provision is unenforceable, it is to be adjusted to the minimum extent necessary or, if no adjustment is available, severed. The remainder continues in effect. The unenforceability of an exclusion as applied to a particular act does not itself imply a broader license grant. Mandatory law and applicable statutory exceptions prevail.
 
 ## 6. Warranty and Liability
@@ -91,7 +102,7 @@ To the fullest extent permitted by applicable law, the Licensed Material is prov
 
 ## Schedule A. Listed Operators
 
-Schedule ID: `ncap-standard-0.8-draft`.
+Schedule ID: `ncap-standard-0.9-draft`.
 
 The legal entities and any express scope limits determine the listings' effect under Section 1. The evidence and review information document the listing decisions.
 

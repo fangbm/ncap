@@ -21,7 +21,7 @@ Review every active listing at least every six months and sooner when reliable e
 
 ## Draft review record · Anthropic, PBC
 
-`ncap-standard-0.8-draft` carries forward the provisional listing and evidence from v0.4. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
+`ncap-standard-0.9-draft` carries forward the provisional listing and evidence from v0.4. The review concerns the specific pretraining research restrictions announced for the next Opus, as of December 20, 2026. It does not treat an announcement as evidence of deployment or purport to establish that Anthropic has a legally dominant market position.
 
 | Question | Evidence and assessment |
 | --- | --- |
@@ -32,8 +32,8 @@ Review every active listing at least every six months and sooner when reliable e
 
 Reassess on release of the affected Opus version or when reliable contrary evidence emerges, with a review due by March 20, 2027. Compare the accessibility, permitted scope, tooling, and capability of an alternative for the same tasks. Evidence that the older model, an evaluator program, or another documented pathway offers practically accessible and comparable capability would count against carrying the entry forward. If the record cannot support both listing criteria on review, remove the entry from the next newly adopted schedule. The attached schedule continues to govern each already-issued draft. Separately, production adoption of this listing should be based on updated evidence and the notice and review process above.
 
-## AI systems under S licenses
+## Model and tool provenance
 
-An S license uses the entity and scope fixed in the attached Schedule A. Its definition follows the systems the listed entity or its then-controlled affiliate develops or officially releases, including new brands and official derivatives. Listing or removing an entity, or changing its scope, requires a new Schedule A snapshot. An AI product launch does not require a listing decision or a product-registry entry.
+Both modes use the entity and scope fixed in the attached Schedule A. A listed developer or publisher, its relevant AI-business successor, and their covered controlled affiliates can produce restricted models. Extended also covers their dedicated AI-processing tools. A product launch or rebrand follows the existing scope without creating a new entity listing. Listing or removing an entity, or changing the operative scope, requires a new Schedule A snapshot.
 
-For a disputed system, review provenance at the time of the act. Consider who developed or officially released it, who controlled that party, and which model weights, implementation, or service actually took part. Publisher or provider documentation can establish identity. A product name, compatible API, offering on a marketplace, or investment relationship is insufficient on its own. Evidence identifying a routine conversion of covered weights differs from evidence of an independently trained model. The legal effect of a scoped Schedule A entry still controls which acts are covered.
+Review the actual implementation or weights and the developer or publisher at the time of the act. Document acquisition, divestiture, or legal succession where relevant. A parent or commonly controlled firm can be an Excluded Party for its own acts while its separately developed models and tools remain outside the product-origin rule. An ordinary investor, supplier, or customer relationship creates neither type of restriction by itself. Version or provider labels and compatible protocols help identify the actual processing path. The knowledge requirement applies to facts about that path and the relevant control relationship.
