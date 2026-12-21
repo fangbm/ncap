@@ -17,18 +17,25 @@ def decode_cell(cell):
 
 
 class GeneratedMetadataTest(unittest.TestCase):
-    def assert_rendered_metadata(self, root):
+    def assert_rendered_outputs(self, root):
         schedule = json.loads((root / 'Schedule-A.json').read_text(encoding='utf-8'))
         expected_rows = [
             (entry['legal_name'].strip(), 'No express limits' if entry['scope_limits'] is None else entry['scope_limits'].strip())
             for entry in schedule['listed_operators']
         ] or [('None', 'None')]
+        extended_clauses = {
+            name: (root / 'templates' / name).read_text(encoding='utf-8').strip()
+            for name in ('tool-definition.md', 'tool-restriction.md')
+        }
         for level in range(5):
             for suffix, expected_mode in (('', 'Standard'), ('E', 'Extended')):
                 file = root / f'LICENSE-NCAP-{level}{suffix}.md'
                 text = file.read_text(encoding='utf-8')
                 mode_lines = re.findall(r'(?m)^Exclusion mode: (.+)\.$', text)
                 self.assertEqual(mode_lines, [expected_mode], f'{file.name}: Exclusion mode does not match suffix')
+                for name, clause in extended_clauses.items():
+                    self.assertTrue(clause, f'{name}: empty template')
+                    self.assertEqual(text.count(clause), int(suffix == 'E'), f'{file.name}: {name}')
 
                 start = '\n## Schedule A. Listed Operators\n'
                 end = '\n## Schedule B. Licensed Components\n'
@@ -76,13 +83,13 @@ class GeneratedMetadataTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_checked_in_modes_and_schedule_a_match(self):
-        self.assert_rendered_metadata(ROOT)
+    def test_checked_in_modes_schedule_a_and_extended_clauses_match(self):
+        self.assert_rendered_outputs(ROOT)
 
     def test_multiple_operators_keep_their_individual_scopes(self):
         root = self.fixture()
         self.generate(root)
-        self.assert_rendered_metadata(root)
+        self.assert_rendered_outputs(root)
 
     def test_independent_metadata_checks_detect_renderer_mutations(self):
         root = self.fixture()
@@ -100,4 +107,27 @@ class GeneratedMetadataTest(unittest.TestCase):
                 self.generate(root)
                 self.generate(root, '--check')
                 with self.assertRaisesRegex(AssertionError, expected_error):
-                    self.assert_rendered_metadata(root)
+                    self.assert_rendered_outputs(root)
+
+    def test_independent_output_checks_detect_missing_or_unintended_extended_text(self):
+        root = self.fixture()
+        renderer = root / 'tools' / 'render_licenses.py'
+        original = renderer.read_text(encoding='utf-8')
+        for old, new, expected_error in (
+            ("'tool_definition': tool_definition if suffix else ''",
+             "'tool_definition': tool_definition.split('\\n\\n', 1)[0] + '\\n\\n' if suffix else ''",
+             r'LICENSE-NCAP-0E\.md: tool-definition\.md'),
+            ("'tool_restriction': tool_restriction if suffix else ''",
+             "'tool_restriction': ''",
+             r'LICENSE-NCAP-0E\.md: tool-restriction\.md'),
+            ("'tool_restriction': tool_restriction if suffix else ''",
+             "'tool_restriction': tool_restriction",
+             r'LICENSE-NCAP-0\.md: tool-restriction\.md'),
+        ):
+            with self.subTest(mutation=new):
+                self.assertIn(old, original)
+                renderer.write_text(original.replace(old, new, 1), encoding='utf-8')
+                self.generate(root)
+                self.generate(root, '--check')
+                with self.assertRaisesRegex(AssertionError, expected_error):
+                    self.assert_rendered_outputs(root)
