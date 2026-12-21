@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "schedule_id", "release_tag", "status", "license_files", "listed_operators"],
   "properties": {
-    "schema_version": { "const": 2 },
+    "schema_version": { "const": 3 },
     "schedule_id": { "$ref": "#/$defs/nonblank" },
     "release_tag": { "$ref": "#/$defs/nonblank" },
     "status": { "enum": ["discussion-draft", "release-candidate", "release"] },
@@ -13,7 +13,8 @@
       "type": "object",
       "minProperties": 10,
       "maxProperties": 10,
-      "additionalProperties": { "$ref": "#/$defs/nonblank" }
+      "propertyNames": { "pattern": "^LicenseRef-NCAP-[0-4]S?-[0-9][A-Za-z0-9.-]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^LICENSE-NCAP-[0-4]S?\\.md$" }
     },
     "listed_operators": {
       "type": "array",

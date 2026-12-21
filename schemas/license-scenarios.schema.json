@@ -6,26 +6,55 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "tier", "mode", "scenario", "facts", "expected", "references"],
+    "required": ["id", "level", "suffix", "scenario", "facts", "expected", "references"],
     "properties": {
       "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*-[0-9]{3}$" },
-      "tier": { "enum": ["Permissive", "File", "Component", "Program", "Network"] },
-      "mode": { "enum": ["entity-only", "entity-and-system"] },
+      "level": { "type": "integer", "minimum": 0, "maximum": 4 },
+      "suffix": { "enum": ["", "S"] },
       "scenario": { "type": "string", "pattern": "\\S" },
       "facts": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["relies_on_ncap", "entity_exclusion_applies", "system_listed", "system_processes_material", "system_known", "distributes_component", "network_modified_interaction"],
+        "required": ["relies_on_ncap", "entity_exclusion_applies", "system_origin", "system_processes_material", "system_known", "distributes_component", "network_interaction", "network_version_modified"],
         "properties": {
           "relies_on_ncap": { "type": "boolean" },
           "entity_exclusion_applies": { "type": "boolean" },
-          "system_listed": { "type": "boolean" },
+          "system_origin": { "enum": ["none", "independent", "listed-entity", "controlled-affiliate", "routine-conversion"] },
+          "within_schedule_scope": { "type": "boolean" },
           "system_processes_material": { "type": "boolean" },
           "system_known": { "type": "boolean" },
           "distributes_component": { "type": "boolean" },
-          "network_modified_interaction": { "type": "boolean" },
-          "system_id": { "type": "string", "pattern": "\\S" },
-          "hypothetical_listing": { "const": true },
+          "network_interaction": { "type": "boolean" },
+          "network_version_modified": { "type": "boolean" },
+          "distributes_licensed_copy": { "type": "boolean" },
+          "distributes_modified_component": { "type": "boolean" },
+          "distributes_covered_files": { "type": "boolean" },
+          "distributes_integrated_program": { "type": "boolean" },
+          "control_phase": { "enum": ["before-acquisition", "excluded-control", "independent-again"] },
+          "prior_termination": { "type": "boolean" },
+          "patent_assertion": { "enum": ["affirmative-claim", "defense-only"] },
+          "combination": {
+            "type": "object", "additionalProperties": false,
+            "required": ["from_level", "to_level", "same_version", "same_mode", "equivalent_schedule_a", "authority_for_other_parts"],
+            "properties": {
+              "from_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "to_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "same_version": { "type": "boolean" },
+              "same_mode": { "type": "boolean" },
+              "equivalent_schedule_a": { "type": "boolean" },
+              "authority_for_other_parts": { "type": "boolean" }
+            }
+          },
+          "cure": {
+            "type": "object", "additionalProperties": false,
+            "required": ["first_notice", "notice_identifies_violation", "days_after_notice", "days_since_cure"],
+            "properties": {
+              "first_notice": { "type": "boolean" },
+              "notice_identifies_violation": { "type": "boolean" },
+              "days_after_notice": { "type": ["integer", "null"], "minimum": 0 },
+              "days_since_cure": { "type": "integer", "minimum": 0 }
+            }
+          },
           "deployment": { "enum": ["hosted", "third-party", "local", "offline"] }
         }
       },
@@ -36,14 +65,24 @@
         "properties": {
           "permitted": { "type": "boolean" },
           "source_required": { "type": "boolean" },
-          "relinking_required": { "type": "boolean" }
+          "relinking_required": { "type": "boolean" },
+          "combination_allowed": { "type": "boolean" },
+          "prior_lawful_acts_remain_authorized": { "type": "boolean" },
+          "license_state": { "enum": ["active", "suspended", "terminated"] },
+          "patent_grant_in_force": { "type": "boolean" },
+          "copyright_grant_in_force": { "type": "boolean" },
+          "reinstatement": { "enum": ["provisional", "permanent"] },
+          "notices_required": {
+            "type": "array", "uniqueItems": true,
+            "items": { "enum": ["copyright", "license", "schedule-a"] }
+          }
         }
       },
       "references": {
         "type": "array",
         "minItems": 1,
         "uniqueItems": true,
-        "items": { "enum": ["1", "2", "2.5", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "4", "5"] }
+        "items": { "enum": ["1", "2", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "4", "5"] }
       }
     }
   }

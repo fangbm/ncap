@@ -18,6 +18,8 @@ jobs:
     if: github.event_name != 'delete' || github.event.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      normative_changed: ${{ steps.normative.outputs.changed }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -42,6 +44,45 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             python3 tools/check_release_tags.py --lock-ref refs/remotes/origin/main
+          elif [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == push ]]; then
+            python3 tools/check_release_tags.py --baseline "$NCAP_BASELINE" --allow-pending-release
           else
             python3 tools/check_release_tags.py --baseline "$NCAP_BASELINE"
           fi
+      - id: normative
+        name: Detect changes requiring normative review
+        if: github.event_name == 'pull_request'
+        env:
+          NCAP_BASELINE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=false
+          if git diff --quiet "$NCAP_BASELINE" HEAD -- .github/ templates/ schemas/ tools/ requirements.txt \
+            'LICENSE-NCAP-*.md' Schedule-A.json CLA-TEMPLATE.md tests/; then
+            changed=false
+          else
+            result=$?
+            if [[ "$result" != 1 ]]; then exit "$result"; fi
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+  normative-review:
+    name: Human review of normative changes
+    if: github.event_name == 'pull_request' && needs.verify.outputs.normative_changed == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: normative-review
+    steps:
+      - run: echo 'The configured environment reviewer approved this exact workflow run.'
+  merge-gate:
+    name: NCAP merge gate
+    if: always() && github.event_name == 'pull_request'
+    needs: [verify, normative-review]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VERIFY: ${{ needs.verify.result }}
+          CHANGED: ${{ needs.verify.outputs.normative_changed }}
+          REVIEW: ${{ needs.normative-review.result }}
+        run: |
+          test "$VERIFY" = success
+          [[ ( "$CHANGED" == false && "$REVIEW" == skipped ) || ( "$CHANGED" == true && "$REVIEW" == success ) ]]

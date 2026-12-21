@@ -22,26 +22,19 @@ GPLv3 §§5, 7, 10 and 12 explain whole-work distribution, additional terms, dow
 - **Apache-2.0.** Preserve the upstream license, applicable notices and `NOTICE`, and mark modified files as required. Check §4 when licensing your modifications or a resulting work. Carry the patent grant and its termination terms for the Apache-covered material independently of NCAP. [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - **MPL-2.0.** A larger work can contain independent files under other terms. MPL-covered files continue to carry MPL terms and source obligations when distributed. Avoid adding NCAP exclusions to the upstream grant. [MPL 2.0 §§3.1–3.3](https://www.mozilla.org/en-US/MPL/2.0/)
 
-## Combining NCAP tiers and editions
+## Combining NCAP levels and modes
 
-Section 2.5 of v0.6 permits a combined Integrated Program to carry a more reciprocal standard tier from the same edition when the schedules have substantively equivalent entity and system restrictions and the distributor holds the necessary rights for all parts. Compare who and what is restricted, the covered acts and express limits. Differences in evidence, links, schedule identifiers, or review history are irrelevant to that comparison. An operative date limiting an exclusion still matters. The grant for an independently available upstream part remains exercisable under its original terms. Ship each upstream license and its original applicable schedules with the combination, preserve attribution, and label both the whole and its parts.
+Section 2.5 permits upward combinations in the same version and mode when Schedule A is substantively equivalent and you hold the necessary rights for all parts. Compare the listed entities and operative scope. Different evidence links and review history can document equivalent entries. Preserve each original upstream license, copyright notice, and Schedule A. The higher level applies to the integrated whole while upstream rights remain available on their original terms.
 
 | Combination | Treatment |
 | --- | --- |
-| Permissive + Network, same edition and schedule | An Integrated Program may be licensed as a whole under Network. The original Permissive grant remains available for the upstream part. |
-| File + Program, same edition and schedule | The whole may be licensed under Program. Preserve the File notices and license for upstream files and meet the file-level obligations. The Program grant governs distribution of the integrated whole. |
-| Program + Network, same edition and schedule | The combination may carry Network, including the source offer for eligible users of a modified network version. A recipient exercising Program rights independently in the upstream part retains the original Program grant. |
-| Network v0.2 + Network v0.3 | A later edition does not relicense either older part. Keep separable parts under their own versions. For an integrated whole, confirm that all applicable grants and obligations can coexist, or obtain compatible grants from the relevant rights holders. |
-| Same edition, Schedule A differs only in citations or review history | The schedules satisfy the equivalence requirement if the legal entities and limits on each exclusion have the same effect. Preserve both original schedules. If multiple tiers apply, Section 2.5 permits the more reciprocal tier for the integrated whole. |
-| Same edition, Schedule A excludes different entities or has different scope limits | Apply each attached schedule to its own covered part. For an Integrated Program requiring a single grant, obtain authority covering the intended common schedule or keep the parts independent. A recipient can be ineligible for a required part while retaining rights in other parts under their individual grants. |
-| Same edition, Entity-only + Entity + System with a nonempty Schedule C | Section 2.5 does not authorize imposing tool restrictions on the Entity-only part. Keep separately usable parts under their existing terms or obtain authority to put the integrated whole under the proposed restrictions. |
-| Same edition, two System texts with different identifiers or evidence | Compare which systems and acts the entries actually cover. Verified aliases of the same identified system and changed citations can be equivalent. A new model version, derivative, or additional harness may change the operative scope. Preserve both original schedules. |
+| NCAP-0 plus NCAP-4, same version and equivalent Schedule A | The whole can use NCAP-4 if the other required permissions are present. The NCAP-0 part keeps its original grant. |
+| NCAP-1S plus NCAP-3S, same version and equivalent Schedule A | The whole can use NCAP-3S. Preserve notices and satisfy inherited file obligations. |
+| NCAP-3 plus NCAP-4, same version and equivalent Schedule A | The whole can use NCAP-4, with its network-source condition for modified versions. |
+| NCAP-3 plus NCAP-4S | The automatic grant does not change modes, even where the current schedules are empty or equivalent. Obtain express authority for the combination or keep the works independent. |
+| Different versions or different operative Schedule A | Preserve the existing grants. Confirm that all applicable terms can coexist or obtain separate permission for the proposed combination. |
 
-Do not add operators to an upstream exclusion list by taking the union of lists and describing it as the upstream license. Do not replace two schedules with their intersection either. A combined artifact may be subject to all applicable component terms in parallel. That fact does not amend any grant. A common schedule or newer edition for existing contributions requires authority from their rights holders. [Contributor and relicensing guidance](CONTRIBUTING.md)
-
-## Applying scoped exclusions and tool restrictions
-
-If Schedule A excludes an entity for model training only, the same limit applies to affiliates, successors, and representatives covered through that entry. Ordinary software development remains outside that entry. A separate applicable listing or a knowing use of an identified system under Schedule C may still affect the act. A workflow with an independent agent and a listed model, or a listed harness and an unlisted model, engages Section 3.6 when the listed part actually processes the material under the stated grant. An installed but unused tool and an independent implementation of MCP are outside that rule. The [review scenarios](tests/license-scenarios/) state these facts explicitly.
+An S restriction follows the identified system when a third party hosts or routes it. A listed entity's agent with an independent model, and an independent agent with a covered model, can both involve covered processing. The independent agent or model retains its own status when used alone. An ordinary license continues to apply the entity and knowing-pass-through terms. The [review cases](tests/license-scenarios/) illustrate these distinctions.
 
 ## Applying the integrated-program test
 
@@ -55,7 +48,7 @@ The NCAP-Program and NCAP-Network tests first ask whether the combination is bas
 | A plug-in is built separately but reaches a host's private state and must track its internal build | This weighs towards integration. Inspect whether the plug-in incorporates or adapts the host's protected software and how the combination is actually delivered. A separate package is insufficient to decide. |
 | A gateway forwards requests to a modified NCAP-Network backend | Users interacting with the modified backend through the gateway are covered by its network-source offer. Apply the integration test separately to decide if the gateway's own source is part of that offer. |
 
-If a known Excluded Party uses the ordinary features of an independently operated service, Section 4 does not entitle that party to targeted source delivery. An operator may post a single public source download for eligible users. Public availability alone is not a grant to an Excluded Party. [Network terms](LICENSE-NCAP-Network.md)
+If a known Excluded Party uses the ordinary features of an independently operated service, Section 4 does not entitle that party to targeted source delivery. An operator may post a single public source download for eligible users. Public availability alone is not a grant to an Excluded Party. [Network terms](LICENSE-NCAP-4.md)
 
 ### Changes in corporate control
 
