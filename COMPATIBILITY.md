@@ -1,6 +1,6 @@
 # NCAP compatibility and integration guide
 
-Choose the architecture after checking the actual licenses of the material you intend to ship. NCAP-Program and NCAP-Network borrow source-sharing triggers from GPLv3 and AGPLv3. Neither provides permission to relicense GPL or AGPL material under NCAP. This guide describes common configurations. The actual licenses and applicable law govern borderline combinations.
+Choose the architecture after checking the actual licenses of the material you intend to ship. NCAP-3 and NCAP-4 borrow source-sharing triggers from GPLv3 and AGPLv3. Neither provides permission to relicense GPL or AGPL material under NCAP. This guide describes common configurations. The actual licenses and applicable law govern borderline combinations.
 
 ## GPL and AGPL dependencies
 
@@ -29,24 +29,24 @@ Section 2.5 permits upward combinations in the same version and mode when Schedu
 | Combination | Treatment |
 | --- | --- |
 | NCAP-0 plus NCAP-4, same version and equivalent Schedule A | The whole can use NCAP-4 if the other required permissions are present. The NCAP-0 part keeps its original grant. |
-| NCAP-1S plus NCAP-3S, same version and equivalent Schedule A | The whole can use NCAP-3S. Preserve notices and satisfy inherited file obligations. |
+| NCAP-1E plus NCAP-3E, same version and equivalent Schedule A | The whole can use NCAP-3E. Preserve notices and satisfy inherited file obligations. |
 | NCAP-3 plus NCAP-4, same version and equivalent Schedule A | The whole can use NCAP-4, with its network-source condition for modified versions. |
-| NCAP-3 plus NCAP-4S | The automatic grant does not change modes, even where the current schedules are empty or equivalent. Obtain express authority for the combination or keep the works independent. |
+| NCAP-3 plus NCAP-4E | The automatic grant does not change modes, even where the current schedules are empty or equivalent. Obtain express authority for the combination or keep the works independent. |
 | Different versions or different operative Schedule A | Preserve the existing grants. Confirm that all applicable terms can coexist or obtain separate permission for the proposed combination. |
 
-An S restriction follows the identified system when a third party hosts or routes it. A listed entity's agent with an independent model, and an independent agent with a covered model, can both involve covered processing. The independent agent or model retains its own status when used alone. An ordinary license continues to apply the entity and knowing-pass-through terms. The [review cases](tests/license-scenarios/) illustrate these distinctions.
+The model restriction applies to both modes and follows the underlying model across providers, aliases and deployments. Extended also applies to a covered tool that processes the material, even while running an independent model locally. Standard still applies the entity and knowing-pass-through conditions. In particular, adopting v0.9 Standard terms for v0.8 Standard material is a substantive change. Section 2.5 supplies no cross-version authorization; an independent prior grant remains available on its own terms. [Review cases](tests/license-scenarios/)
 
 ## Applying the integrated-program test
 
-The NCAP-Program and NCAP-Network tests first ask whether the combination is based on Licensed Material under the applicable copyright law and delivered or operated as a functional whole. Look at protected code reuse, dependence on private implementation details, and practical substitutability together.
+The NCAP-3 and NCAP-4 tests first ask whether the combination is based on Licensed Material under the applicable copyright law and delivered or operated as a functional whole. Look at protected code reuse, dependence on private implementation details, and practical substitutability together.
 
 | Example | How to assess it |
 | --- | --- |
 | A custom backend embeds an NCAP engine, copies and modifies engine routines, and shares private data structures with the engine | These facts favor treatment as an integrated program. Check the grant for any third-party code in the deliverable before releasing its full corresponding source. |
 | A desktop app can call any tool implementing a documented file format and CLI contract, and one optional tool uses NCAP | Independent tools and a replaceable public interface favor independent treatment, assuming the app neither incorporates nor adapts protected NCAP code. |
-| A closed-source Android app uses HTTPS to call a separately operated NCAP-Component service, and ships no copy of the service component | The client distribution triggers neither component source provision nor relinking. Shipping a copy of the component in a combined app would invoke the component distribution terms. |
+| A closed-source Android app uses HTTPS to call a separately operated NCAP-2 service, and ships no copy of the service component | The client distribution triggers neither component source provision nor relinking. Shipping a copy of the component in a combined app would invoke the component distribution terms. |
 | A plug-in is built separately but reaches a host's private state and must track its internal build | This weighs towards integration. Inspect whether the plug-in incorporates or adapts the host's protected software and how the combination is actually delivered. A separate package is insufficient to decide. |
-| A gateway forwards requests to a modified NCAP-Network backend | Users interacting with the modified backend through the gateway are covered by its network-source offer. Apply the integration test separately to decide if the gateway's own source is part of that offer. |
+| A gateway forwards requests to a modified NCAP-4 backend | Users interacting with the modified backend through the gateway are covered by its network-source offer. Apply the integration test separately to decide if the gateway's own source is part of that offer. |
 
 If a known Excluded Party uses the ordinary features of an independently operated service, Section 4 does not entitle that party to targeted source delivery. An operator may post a single public source download for eligible users. Public availability alone is not a grant to an Excluded Party. [Network terms](LICENSE-NCAP-4.md)
 

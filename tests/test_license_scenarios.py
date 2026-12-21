@@ -8,6 +8,7 @@ from tools.schedule_validation import validate_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / 'schemas' / 'license-scenarios.schema.json'
+RESTRICTED_ORIGINS = {'listed-entity', 'legal-successor', 'controlled-affiliate', 'successor-controlled-affiliate'}
 
 
 class LicenseScenariosTest(unittest.TestCase):
@@ -29,14 +30,19 @@ class LicenseScenariosTest(unittest.TestCase):
                             self.assertRegex(license_text, rf'(?m)^{reference[-1]}\. \*\*')
                         else:
                             self.assertRegex(license_text, rf'(?m)^#{{2,3}} {re.escape(reference)}\.?[ \t]+')
-                    self.assertEqual('6. **Restricted AI Systems.**' in license_text, suffix == 'S')
+                    self.assertIn('6. **Restricted AI Models.**', license_text)
+                    self.assertEqual('7. **Restricted AI Tools.**' in license_text, suffix == 'E')
 
                     # These checks compare assumptions in the reviewed cases, not legal conclusions for arbitrary facts.
-                    system_block = (suffix == 'S'
-                                    and facts['system_origin'] in {'listed-entity', 'controlled-affiliate', 'routine-conversion'}
-                                    and facts.get('within_schedule_scope', True)
-                                    and facts['system_processes_material'] and facts['system_known'])
-                    permitted = not facts['relies_on_ncap'] or not (facts['entity_exclusion_applies'] or system_block)
+                    in_scope = facts.get('within_schedule_scope', True)
+                    model_block = (in_scope and facts['model_origin'] in RESTRICTED_ORIGINS | {'substantial-weights'}
+                                   and facts['model_processes_material'] and facts['model_known'])
+                    tool_block = (in_scope and suffix == 'E' and facts['tool_origin'] in RESTRICTED_ORIGINS
+                                  and facts['tool_processes_material'] and facts['tool_known'])
+                    if facts.get('prior_independent_grant'):
+                        self.assertFalse(facts['relies_on_ncap'])
+                        self.assertIn('3.5', case['references'])
+                    permitted = not facts['relies_on_ncap'] or not (facts['entity_exclusion_applies'] or model_block or tool_block)
                     additional = {}
                     if 'combination' in facts:
                         combination = facts['combination']

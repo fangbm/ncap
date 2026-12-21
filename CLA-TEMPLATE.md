@@ -9,7 +9,7 @@ This template applies only when both parties accept a completed agreement. The p
 | Contributor and, if applicable, authority to sign for an organization | [legal name and capacity] |
 | Covered contribution | [pull request, commit hashes, paths, or signed attachment] |
 | Current NCAP level and exact identifier | [0–4 and LicenseRef] |
-| Current exclusion mode | [no suffix or S] |
+| Current exclusion mode | [Standard or Extended] |
 | Current Schedule A ID | [exact schedule ID] |
 
 ## 1. Rights and ownership
@@ -20,13 +20,13 @@ You retain ownership of your contribution. You confirm that you have authority t
 
 You grant the project recipient a worldwide, royalty-free, nonexclusive copyright license to reproduce, modify, distribute, and authorize recipients to exercise those rights in the identified contribution as part of the project under the identified current NCAP level, mode, and attached Schedule A. The project recipient may exercise the grant for future project releases within the scope you select below. This agreement does not transfer copyright.
 
-Select exactly one option. If no option is selected, option A applies. If more than one is selected, clarify the selection before relying on any future permission. Switching from a license with no suffix to an S license requires separate express consent. Under an already authorized S license, covered future AI systems fall within that license as published. The addition of such a system under the existing terms does not require a new contributor grant.
+Select exactly one option. If no option is selected, option A applies. If more than one is selected, clarify the selection before relying on future permission. Moving from Standard to Extended requires express authorization. Future models under an authorized v0.9 license, and future tools under authorized v0.9 Extended, are covered by the terms already adopted when they fall within Schedule A. No new contributor grant is required solely for a product launch.
 
 - [ ] **A. Current terms only.** The grant covers only the identified license and its current Schedule A.
 - [ ] **B. Future Schedule A updates.** The project recipient may publish the contribution under the same substantive NCAP license text, level, and mode with a revised Schedule A and corresponding identifier, pursuant to the documented listing and review process.
 - [ ] **C. Future license editions and Schedule A updates.** The project recipient may publish the contribution under later NCAP editions and revised Schedule A entries, provided the level and mode stay the same. Make the exact new terms available with the release.
 
-Any authorized future grant applies to releases issued under those future terms. Prior grants remain available according to their own terms. Nothing here authorizes relicensing contributions that are not identified in this agreement.
+Any authorized future grant applies to releases under those terms. Prior grants remain in effect on their own terms. Upgrading v0.8 Standard material to v0.9 Standard expands the substantive scope to model processing. An unchanged number and suffix alone do not establish that an earlier contributor agreement authorizes the expansion. Review the actual grants and obtain express permission where required. Nothing here authorizes relicensing contributions that are not identified in this agreement.
 
 ## 3. Patent grant for accepted contributions
 

@@ -13,8 +13,8 @@
       "type": "object",
       "minProperties": 10,
       "maxProperties": 10,
-      "propertyNames": { "pattern": "^LicenseRef-NCAP-[0-4]S?-[0-9][A-Za-z0-9.-]*$" },
-      "additionalProperties": { "type": "string", "pattern": "^LICENSE-NCAP-[0-4]S?\\.md$" }
+      "propertyNames": { "pattern": "^LicenseRef-NCAP-[0-4]E?-[0-9][A-Za-z0-9.-]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^LICENSE-NCAP-[0-4]E?\\.md$" }
     },
     "listed_operators": {
       "type": "array",
